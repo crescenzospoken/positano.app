@@ -1,6 +1,19 @@
 {
- "aggiornato": "2026-12-02T13:52:30.704Z",
+ "aggiornato": "2026-12-03T16:33:32.656Z",
  "avvisi": [
+  {
+   "id": "cavviso-buoni-mensa-scolastica",
+   "titolo": {
+    "it": "Avviso buoni mensa scolastica"
+   },
+   "categoria": "istituzionale",
+   "data": "2026-12-03",
+   "link": "https://comune.positano.sa.it/novita/avvisi/avviso-buoni-mensa-scolastica",
+   "fonte": {
+    "nome": "Sito del Comune di Positano",
+    "url": "https://comune.positano.sa.it/novita/avvisi/avviso-buoni-mensa-scolastica"
+   }
+  },
   {
    "id": "cavviso-pubblico-assegnazione-di-abbonamentibiglietti-del-ser",
    "titolo": {
