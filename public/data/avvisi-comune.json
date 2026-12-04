@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-04T09:40:07.544Z",
+ "aggiornato": "2026-12-04T19:03:01.319Z",
  "avvisi": [
   {
    "id": "cavviso-buoni-mensa-scolastica",
@@ -90,19 +90,6 @@
    "fonte": {
     "nome": "Sito del Comune di Positano",
     "url": "https://comune.positano.sa.it/novita/avvisi/soggiorno-climatico-anziani"
-   }
-  },
-  {
-   "id": "cattivazione-del-coc-e-chiusura-di-scuole-micronidi-cimiteri-",
-   "titolo": {
-    "it": "Attivazione del C.O.C. e chiusura di scuole, micronidi, cimiteri comunali e parchi giochi per la giornata di mercoledì 21 ottobre 2026"
-   },
-   "categoria": "istituzionale",
-   "data": "2026-10-20",
-   "link": "https://comune.positano.sa.it/novita/avvisi/attivazione-del-coc-e-chiusura-di-scuole-micronidi-cimiteri-comunali-e-parchi-giochi",
-   "fonte": {
-    "nome": "Sito del Comune di Positano",
-    "url": "https://comune.positano.sa.it/novita/avvisi/attivazione-del-coc-e-chiusura-di-scuole-micronidi-cimiteri-comunali-e-parchi-giochi"
    }
   }
  ]
