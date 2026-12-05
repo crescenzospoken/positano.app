@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-05T02:26:24.450Z",
+ "aggiornato": "2026-12-05T13:19:00.776Z",
  "avvisi": [
   {
    "id": "cavviso-buoni-mensa-scolastica",
@@ -64,32 +64,6 @@
    "fonte": {
     "nome": "Sito del Comune di Positano",
     "url": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-raccolta-di-candidature-designazione-del-componente-del-consiglio-di"
-   }
-  },
-  {
-   "id": "caggiornamento-dellalbo-delle-persone-idonee-allufficio-di-pr",
-   "titolo": {
-    "it": "Aggiornamento dell’albo delle persone idonee all’ufficio di presidente di seggio elettorale"
-   },
-   "categoria": "istituzionale",
-   "data": "2026-10-21",
-   "link": "https://comune.positano.sa.it/novita/avvisi/aggiornamento-dellalbo-delle-persone-idonee-allufficio-di-presidente-di-seggio",
-   "fonte": {
-    "nome": "Sito del Comune di Positano",
-    "url": "https://comune.positano.sa.it/novita/avvisi/aggiornamento-dellalbo-delle-persone-idonee-allufficio-di-presidente-di-seggio"
-   }
-  },
-  {
-   "id": "csoggiorno-climatico-anziani",
-   "titolo": {
-    "it": "Soggiorno Climatico Anziani"
-   },
-   "categoria": "istituzionale",
-   "data": "2026-10-21",
-   "link": "https://comune.positano.sa.it/novita/avvisi/soggiorno-climatico-anziani",
-   "fonte": {
-    "nome": "Sito del Comune di Positano",
-    "url": "https://comune.positano.sa.it/novita/avvisi/soggiorno-climatico-anziani"
    }
   }
  ]
