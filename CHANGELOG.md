@@ -3,10 +3,11 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
-## [Non rilasciato]
+## [0.7.3] · 2026-12-08
 
 ### Aggiornato
-- **Dominio positanoapp.cre.cy** dichiarato nel `wrangler.jsonc` (resta anche positano.cre.cy; workers.dev e anteprime dei rami restano accesi).
+- **Dominio positanoapp.cre.cy**: dichiarato nel `wrangler.jsonc`; positano.cre.cy e positano-app.crescy.workers.dev rimandano lì (301 per GET/HEAD, 308 per il resto, percorso e query conservati). Le anteprime dei rami restano sui loro indirizzi.
+- **Riga del 112 più sobria**: non più il riquadro rosso in cima alla home ma una riga chiara («Emergenze: 112»), verso il fondo. Torna rossa e in alto solo nella modalità Allerta (allerta meteo arancione o rossa). La sezione Emergenze resta com'è.
 
 ## [0.7.2] · 2026-12-08
 
