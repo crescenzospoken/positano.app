@@ -3,6 +3,11 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [Non rilasciato]
+
+### Aggiornato
+- **Dominio positanoapp.cre.cy** dichiarato nel `wrangler.jsonc` (resta anche positano.cre.cy; workers.dev e anteprime dei rami restano accesi).
+
 ## [0.7.2] · 2026-12-08
 
 ### Aggiornato

@@ -3,6 +3,12 @@
   "name": "positano-app",
   "main": "worker.js",
   "compatibility_date": "2026-07-13",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "positanoapp.cre.cy", "custom_domain": true },
+    { "pattern": "positano.cre.cy", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   },
