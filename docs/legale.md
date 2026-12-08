@@ -41,6 +41,7 @@ Perché un'app civica come questa resta inattaccabile, oggi da progetto civico e
 ## 9. Intelligenza artificiale (AI Act, art. 50)
 - Molti testi sono stati preparati con l'AI e sono rivisti da persone: l'app lo dichiara nella pagina «Il progetto». I contenuti pubblicati dal pannello li scrive e li firma chi accede.
 - L'AI (Workers AI di Cloudflare, modello Llama aperto, nessun dato personale) si usa in due punti, sempre dichiarati: bozza di avviso da un testo del Comune (la redazione controlla e pubblica: decide una persona) e traduzione inglese quando manca («Traduzione automatica» sotto il testo). Nessuna decisione automatizzata su persone (art. 22 GDPR non si applica).
+- **«Chiedi all'app»** (v0.7): nella ricerca, embedding multilingue (bge-m3) scelgono fino a 3 schede esistenti. Il modello non scrive testo, le domande non si salvano, una riga lo dichiara (art. 50). Il 112 compare per regola fissa, senza AI. Misura e limiti in `docs/chiedi.md`.
 - **Mai sugli atti** (v0.6): le spiegazioni automatiche dell'Albo sono state tolte. Un riassunto sbagliato di una delibera è il punto più facile da contestare, e la responsabilità di ciò che dice un assistente resta di chi lo pubblica (Moffatt c. Air Canada, 2024).
 - ⚖️ Con l'adozione vale anche la L. 132/2025 sull'uso dell'AI nella pubblica amministrazione: funzionamento conoscibile e tracciabile, decisione e responsabilità di una persona. Il codice aperto e le bozze sempre approvate dalla redazione vanno in questa direzione.
 

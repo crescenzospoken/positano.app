@@ -3,6 +3,11 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.7.0] · 2026-12-08
+
+### Aggiunto
+- **«Chiedi all'app»**, acceso: nella ricerca, fino a 3 schede scelte per significato (bge-m3 su Workers AI) e regola fissa che mette in cima il 112. L'AI non scrive testo. Misura su 125 domande in 5 lingue: 97% contro il 40% della ricerca per parole. Dettagli in `docs/chiedi.md`. Si spegne con `"chiedi": false` in `public/data/meta.json`.
+
 ## [0.6.0] · 2026-12-08
 
 «Inattaccabile»: l'app indirizza al sito del Comune e non si sovrappone.
