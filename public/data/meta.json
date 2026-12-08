@@ -1,6 +1,7 @@
 {
   "nome": "Positano.app",
-  "versione": "0.6.0",
+  "versione": "0.7.0",
+  "chiedi": true,
   "aggiornato": "2026-11-05",
   "repo": "https://github.com/crescenzospoken/positano.app",
   "segnalazioni": "https://github.com/crescenzospoken/positano.app/issues/new",

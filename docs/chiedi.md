@@ -1,6 +1,6 @@
 # «Chiedi all'app» (prototipo)
 
-Ricerca per significato che **sceglie schede esistenti e non scrive risposte**. È spenta di default: si prova aggiungendo `?chiedi=1` all'indirizzo (e `?chiedi=0` per toglierla). Per tutti si accende con `"chiedi": true` in `public/data/meta.json`, solo dopo il sì del curatore.
+Ricerca per significato che **sceglie schede esistenti e non scrive risposte**. Accesa per tutti dalla v0.7.0 (8/12/2026, su decisione del curatore) con `"chiedi": true` in `public/data/meta.json`; `false` la spegne.
 
 ## Come funziona
 1. **Regola fissa per le emergenze** (`public/js/emergenza.js`, nessun modello): parole come ambulanza, incidente, unconscious, Notfall, urgence, herido mettono in cima la scheda del 112. Funziona anche offline.

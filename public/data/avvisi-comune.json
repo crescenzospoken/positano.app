@@ -1,6 +1,32 @@
 {
- "aggiornato": "2026-11-05T12:19:46.497Z",
+ "aggiornato": "2026-12-07T15:18:37.738Z",
  "avvisi": [
+  {
+   "id": "cavviso-buoni-mensa-scolastica",
+   "titolo": {
+    "it": "Avviso buoni mensa scolastica"
+   },
+   "categoria": "istituzionale",
+   "data": "2026-12-03",
+   "link": "https://comune.positano.sa.it/novita/avvisi/avviso-buoni-mensa-scolastica",
+   "fonte": {
+    "nome": "Sito del Comune di Positano",
+    "url": "https://comune.positano.sa.it/novita/avvisi/avviso-buoni-mensa-scolastica"
+   }
+  },
+  {
+   "id": "cavviso-pubblico-assegnazione-di-abbonamentibiglietti-del-ser",
+   "titolo": {
+    "it": "AVVISO PUBBLICO PER ASSEGNAZIONE DI ABBONAMENTI/BIGLIETTI DEL SERVIZIO BUS DI LINEA INTERNA"
+   },
+   "categoria": "istituzionale",
+   "data": "2026-11-12",
+   "link": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-assegnazione-di-abbonamentibiglietti-del-servizio-bus-di-linea",
+   "fonte": {
+    "nome": "Sito del Comune di Positano",
+    "url": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-assegnazione-di-abbonamentibiglietti-del-servizio-bus-di-linea"
+   }
+  },
   {
    "id": "cdisciplina-e-calendario-le-operazioni-di-combustione-cd-bruc",
    "titolo": {
@@ -38,58 +64,6 @@
    "fonte": {
     "nome": "Sito del Comune di Positano",
     "url": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-raccolta-di-candidature-designazione-del-componente-del-consiglio-di"
-   }
-  },
-  {
-   "id": "caggiornamento-dellalbo-delle-persone-idonee-allufficio-di-pr",
-   "titolo": {
-    "it": "Aggiornamento dell’albo delle persone idonee all’ufficio di presidente di seggio elettorale"
-   },
-   "categoria": "istituzionale",
-   "data": "2026-10-21",
-   "link": "https://comune.positano.sa.it/novita/avvisi/aggiornamento-dellalbo-delle-persone-idonee-allufficio-di-presidente-di-seggio",
-   "fonte": {
-    "nome": "Sito del Comune di Positano",
-    "url": "https://comune.positano.sa.it/novita/avvisi/aggiornamento-dellalbo-delle-persone-idonee-allufficio-di-presidente-di-seggio"
-   }
-  },
-  {
-   "id": "csoggiorno-climatico-anziani",
-   "titolo": {
-    "it": "Soggiorno Climatico Anziani"
-   },
-   "categoria": "istituzionale",
-   "data": "2026-10-21",
-   "link": "https://comune.positano.sa.it/novita/avvisi/soggiorno-climatico-anziani",
-   "fonte": {
-    "nome": "Sito del Comune di Positano",
-    "url": "https://comune.positano.sa.it/novita/avvisi/soggiorno-climatico-anziani"
-   }
-  },
-  {
-   "id": "cattivazione-del-coc-e-chiusura-di-scuole-micronidi-cimiteri-",
-   "titolo": {
-    "it": "Attivazione del C.O.C. e chiusura di scuole, micronidi, cimiteri comunali e parchi giochi per la giornata di mercoledì 21 ottobre 2026"
-   },
-   "categoria": "istituzionale",
-   "data": "2026-10-20",
-   "link": "https://comune.positano.sa.it/novita/avvisi/attivazione-del-coc-e-chiusura-di-scuole-micronidi-cimiteri-comunali-e-parchi-giochi",
-   "fonte": {
-    "nome": "Sito del Comune di Positano",
-    "url": "https://comune.positano.sa.it/novita/avvisi/attivazione-del-coc-e-chiusura-di-scuole-micronidi-cimiteri-comunali-e-parchi-giochi"
-   }
-  },
-  {
-   "id": "cavviso-pubblico-esplorativo-di-manifestazione-di-interesse-l",
-   "titolo": {
-    "it": "Avviso pubblico esplorativo di manifestazione di interesse per la realizzazione di eventi ed iniziative da inserire nel programma dell’amministrazione comunale per le festività natalizie 2026/2027"
-   },
-   "categoria": "istituzionale",
-   "data": "2026-10-13",
-   "link": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-esplorativo-di-manifestazione-di-interesse-la-realizzazione-di-eventi",
-   "fonte": {
-    "nome": "Sito del Comune di Positano",
-    "url": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-esplorativo-di-manifestazione-di-interesse-la-realizzazione-di-eventi"
    }
   }
  ]
