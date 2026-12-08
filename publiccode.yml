@@ -11,8 +11,8 @@ platforms:
 categories:
   - communications
 developmentStatus: development
-releaseDate: "2026-11-05"
-softwareVersion: "0.5.0"
+releaseDate: "2026-12-08"
+softwareVersion: "0.6.0"
 logo: public/icons/icon.svg
 description:
   it:

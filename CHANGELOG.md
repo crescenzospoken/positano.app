@@ -3,6 +3,30 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.6.0] · 2026-12-08
+
+«Inattaccabile»: l'app indirizza al sito del Comune e non si sovrappone.
+
+### Cambiato
+- **Albo pretorio solo come segnalazione**: numero di registro, oggetto originale, date e un bottone «Apri sull'Albo» su ogni atto. Fa fede solo l'Albo ufficiale (art. 32 L. 69/2009).
+- **Niente archivio parallelo**: l'osservatore cancella un atto il giorno dopo la fine della pubblicazione. La pagina Consiglio mostra la prossima seduta e le convocazioni in pubblicazione; per delibere e verbali rimanda al Comune.
+- **Notifiche solo di servizio**: si sceglie il tipo (allerta, emergenza, acqua/luce/gas, strade e trasporti, rifiuti, chiusure) e il server rifiuta testi con nomi, ruoli o temi politici.
+- **Periodo elettorale** (L. 28/2000, art. 9): date impostate dal pannello. In quei giorni partono solo allerte, emergenze, acqua, luce, gas, strade e trasporti, con conferma «impersonale e indispensabile» di chi invia.
+- In fondo a ogni pagina: «Guida non ufficiale. Fanno fede il sito e l'Albo del Comune di Positano».
+
+### Rimosso
+- Spiegazioni automatiche (AI) degli atti dell'Albo e la tabella `albo_breve` (migrazione `0004_v06.sql`). L'AI resta solo per le bozze della redazione e la traduzione inglese segnalata.
+- Lo storico delle delibere del Consiglio caricato una tantum.
+
+## [0.5.1] · 2026-11-05
+
+### Aggiunto
+- **Calendari .ics: eventi ricorrenti** (ogni giorno, settimana, mese o anno, con INTERVAL, COUNT, UNTIL, EXDATE e occorrenze spostate). Le feste patronali, segnate una volta con «ogni anno», ora compaiono tutte.
+- Collegato il calendario pubblico «Feste positanesi»: 11 feste nei prossimi 13 mesi.
+
+### Rimosso
+- Ultimi file del ponte con Super Agenda rimasti nel repository (`integrazioni/superagenda/`, `public/server/superagenda.js` e il suo test), non più usati dalla v0.5.0.
+
 ## [0.5.0] · 2026-11-05
 
 ### Cambiato

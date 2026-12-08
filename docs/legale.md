@@ -4,7 +4,8 @@ Perché un'app civica come questa resta inattaccabile, oggi da progetto civico e
 
 ## 1. Cosa fa e cosa non fa
 - **Informa e indirizza, non eroga.** Pratiche, pagamenti, certificati, istanze restano sui canali ufficiali (sito del Comune, ANPR, pagoPA, SUE, SUAP, PEC). L'app porta il cittadino alla pagina giusta: nessun procedimento amministrativo passa da qui, quindi niente obblighi di protocollo, firma o conservazione.
-- **L'atto con valore legale è quello dell'Albo pretorio.** L'app lo cita e lo collega; l'avviso in app è una notizia di servizio, come un post Instagram.
+- **L'atto con valore legale è quello dell'Albo pretorio** (art. 32 L. 69/2009: la pubblicità legale vale solo sul sito istituzionale). Dalla v0.6 l'app è solo una segnalazione: numero, oggetto originale, date e il bottone «Apri sull'Albo». Non riscrive, non riassume e non conserva gli atti oltre la pubblicazione. L'avviso in app è una notizia di servizio, come un post Instagram.
+- **Nessuna sovrapposizione col sito del Comune**, che resta obbligatorio: l'app offre quello che lì non c'è (orari, mappa, farmacia, feste, numeri utili, notifiche per zona) e per il resto rimanda al sito. In fondo a ogni pagina: «Guida non ufficiale. Fanno fede il sito e l'Albo del Comune di Positano».
 - **Ogni dato ha fonte e data.** Quello non confermato porta l'etichetta «Da verificare».
 
 ## 2. Flessibilità senza uffici in mezzo
@@ -39,7 +40,9 @@ Perché un'app civica come questa resta inattaccabile, oggi da progetto civico e
 
 ## 9. Intelligenza artificiale (AI Act, art. 50)
 - Molti testi sono stati preparati con l'AI e sono rivisti da persone: l'app lo dichiara nella pagina «Il progetto». I contenuti pubblicati dal pannello li scrive e li firma chi accede.
-- v0.4 usa l'AI (Workers AI di Cloudflare, modello Llama aperto, nessun dato personale) in tre punti, sempre dichiarati: bozza di avviso da un post del Comune (la redazione controlla e pubblica: decide una persona), traduzione inglese quando manca («Traduzione automatica» sotto il testo), spiegazione breve degli atti dell'Albo («In breve (automatico)», con l'avvertenza che fa fede l'atto). Nessuna decisione automatizzata su persone (art. 22 GDPR non si applica).
+- L'AI (Workers AI di Cloudflare, modello Llama aperto, nessun dato personale) si usa in due punti, sempre dichiarati: bozza di avviso da un testo del Comune (la redazione controlla e pubblica: decide una persona) e traduzione inglese quando manca («Traduzione automatica» sotto il testo). Nessuna decisione automatizzata su persone (art. 22 GDPR non si applica).
+- **Mai sugli atti** (v0.6): le spiegazioni automatiche dell'Albo sono state tolte. Un riassunto sbagliato di una delibera è il punto più facile da contestare, e la responsabilità di ciò che dice un assistente resta di chi lo pubblica (Moffatt c. Air Canada, 2024).
+- ⚖️ Con l'adozione vale anche la L. 132/2025 sull'uso dell'AI nella pubblica amministrazione: funzionamento conoscibile e tracciabile, decisione e responsabilità di una persona. Il codice aperto e le bozze sempre approvate dalla redazione vanno in questa direzione.
 
 ## 10. Stemma
 - Lo stemma è un segno del Comune: nell'app firma solo i contenuti dell'ente e il generatore di post per i canali del Comune. Non è il marchio dell'app finché un atto non la adotta.
@@ -47,8 +50,15 @@ Perché un'app civica come questa resta inattaccabile, oggi da progetto civico e
 
 ## 11. Fonti automatiche: solo istituzionali o sostituibili (v0.5)
 - **Albo pretorio**: il Worker legge ogni 2 ore la pagina pubblica di consultazione del portale del Comune e ne conserva un archivio proprio (numero di registro, oggetto, categoria, date). Non scarica allegati. Non conserva le categorie che possono contenere nomi di privati: pubblicazioni di matrimonio, depositi alla casa comunale, elenchi delle opere abusive, determinazioni.
-- Nell'app gli atti compaiono **solo finché sono in pubblicazione** (art. 124 TUEL; linee guida Garante 2014 sulla trasparenza: niente archivi paralleli di dati personali oltre i termini). Restano consultabili delibere e convocazioni del Consiglio comunale, atti degli organi di indirizzo politico pubblicati per legge (d.lgs. 33/2013, art. 23).
-- **Calendari di feste ed eventi**: collegati con un semplice link .ics pubblico, inserito e sostituibile dal pannello. Nessun legame con account o sistemi di terzi.
+- Gli atti restano nell'app **solo finché sono in pubblicazione** e si cancellano dal database il giorno dopo (art. 124 TUEL; linee guida Garante 2014 sulla trasparenza: niente archivi paralleli di dati personali oltre i termini). Dalla v0.6 vale anche per le delibere del Consiglio: per sedute passate, delibere e verbali l'app rimanda all'Albo e ad Amministrazione trasparente del Comune.
+- **Calendari di feste ed eventi**: collegati con un semplice link .ics pubblico, inserito e sostituibile dal pannello. Nessun legame con account o sistemi di terzi. L'app conserva solo titolo, date e luogo, mai la descrizione. Dal 5/11/2026 è collegato il calendario Google «Feste positanesi» (feste patronali, reso pubblico in sola lettura dal suo proprietario); va sostituito con un calendario del Comune all'adozione. **Attenzione**: non rendere pubblico un calendario su cui scrive Super Agenda, perché gli eventi creati dall'app del gruppo portano nella descrizione i nomi dei responsabili.
 - **Proposte di avviso**: dai feed pubblici del sito del Comune o da testi incollati dalla redazione.
-- **Nessun collegamento con Super Agenda** (strumento del gruppo di maggioranza): la v0.4 ne usava un ponte, rimosso nella v0.5 su indicazione del curatore per evitare ogni commistione con materiale politico. L'archivio dell'Albo è stato avviato una tantum con i soli metadati pubblici dell'Albo già raccolti (oggetto, numero, date delle categorie ammesse), che sono atti del Comune.
+- **Nessun collegamento con Super Agenda** (strumento del gruppo di maggioranza): la v0.4 ne usava un ponte, rimosso nella v0.5 su indicazione del curatore per evitare ogni commistione con materiale politico. Lo storico caricato una tantum nella v0.5 (metadati pubblici di 25 atti del Consiglio) è stato tolto con la v0.6.
 - Tutto il codice è aperto (EUPL-1.2): chiunque può verificare cosa si legge e cosa si conserva.
+
+## 12. Notifiche e periodo elettorale (v0.6)
+- **Solo servizio.** Chi invia sceglie un tipo: allerta, emergenza, acqua/luce/gas, strade e trasporti, rifiuti, chiusure di uffici o servizi. Il server rifiuta i testi con nomi, ruoli o temi politici (sindaco, assessore, consigliere, maggioranza, opposizione, elezioni, voto, candidati). «Ordinanza sindacale» resta ammessa.
+- **Periodo elettorale** (L. 28/2000, art. 9: dalla convocazione dei comizi alla chiusura delle urne le amministrazioni non possono fare comunicazione istituzionale, salvo quella impersonale e indispensabile). Le date si impostano dal pannello. In quei giorni partono solo allerte, emergenze, acqua, luce, gas, strade e trasporti, e chi invia deve confermare che la comunicazione è impersonale e indispensabile. Il controllo è nel server, non solo nel pannello.
+- ⚖️ Le notifiche oggi le gestisce il curatore a nome dello staff della Sindaca: con l'adozione la delibera indica l'ufficio responsabile e chi può inviare.
+- ⚖️ Da valutare col Segretario se in periodo elettorale vadano sospesi anche gli avvisi in app non indispensabili (la stessa regola applicata alla pagina Avvisi).
+

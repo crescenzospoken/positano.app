@@ -3,9 +3,9 @@
    (numero di registro, oggetto, categoria, date di pubblicazione): un archivio aperto e verificabile,
    senza passare da altri sistemi. Non scarica allegati e non conserva le categorie con nomi di privati
    (pubblicazioni di matrimonio, depositi alla casa comunale, elenchi delle opere abusive, determinazioni).
-   Nell'app gli atti compaiono finché sono in pubblicazione; delibere e convocazioni del Consiglio restano
-   consultabili (sono atti degli organi di indirizzo politico, pubblici per legge: d.lgs. 33/2013, art. 23). */
-import { spiegaAtto } from './ai.js';
+   Dalla v0.6 l'app è solo una segnalazione: mostra numero, oggetto originale e date e rimanda all'Albo ufficiale,
+   l'unico con valore legale (art. 32 L. 69/2009). Nessuna riscrittura automatica degli atti e nessun archivio
+   parallelo: un atto si cancella da qui il giorno dopo la fine della pubblicazione. */
 
 export const ALBO_URL = 'https://servizionline.hspromilaprod.hypersicapp.net/cmspositano/portale/albopretorio/albopretorioconsultazione.aspx?P=400';
 export const CATEGORIE_OK = /^(delibere di giunta|delibere di consiglio|ordinanz|ordinanza|ordinanza sindacale|avvisi|avviso|bandi|bando|decreti|avvisi elettorali|convocazione consiglio)/i;
@@ -47,16 +47,7 @@ export async function sincronizzaAlbo(env, opzioni) {
   if (atti.length) await env.DB.batch(atti.map(function (a) { return stmt.bind(a.albo_id, a.registro, a.num_atto, a.data_atto, a.oggetto, a.categoria, a.ente, a.pub_da, a.pub_a, adesso, adesso); }));
   await env.DB.prepare('INSERT INTO config (chiave, valore) VALUES (?, ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore')
     .bind('albo_stato', JSON.stringify({ letto: adesso, righe: tutte.length, conservati: atti.length })).run();
-  // Spiegazioni brevi per gli atti nuovi in pubblicazione: poche per giro, per restare nei limiti gratuiti.
-  const max = (opzioni && opzioni.maxSpiegazioni) || 6;
-  const senza = (await env.DB.prepare("SELECT a.registro, a.oggetto, a.categoria FROM albo a LEFT JOIN albo_breve b ON b.registro = a.registro WHERE b.registro IS NULL AND a.registro IS NOT NULL AND a.pub_a >= date('now') ORDER BY a.pub_da DESC LIMIT ?").bind(max).all()).results;
-  let n = 0;
-  for (const a of senza) {
-    const s = await spiegaAtto(env, a.oggetto, a.categoria);
-    if (!s || !s.it) break; // AI non disponibile: si riprova al giro dopo
-    await env.DB.prepare('INSERT OR REPLACE INTO albo_breve (registro, oggetto, it, en, creato) VALUES (?,?,?,?,?)')
-      .bind(a.registro, a.oggetto, String(s.it).slice(0, 260), String(s.en || '').slice(0, 260), adesso).run();
-    n++;
-  }
-  return { righe: tutte.length, conservati: atti.length, spiegati: n };
+  // Niente archivio parallelo: fuori pubblicazione l'atto si toglie (resta solo sull'Albo del Comune).
+  const tolti = await env.DB.prepare("DELETE FROM albo WHERE pub_a IS NOT NULL AND pub_a < date('now')").run();
+  return { righe: tutte.length, conservati: atti.length, tolti: (tolti.meta && tolti.meta.changes) || 0 };
 }

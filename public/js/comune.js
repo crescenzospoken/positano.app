@@ -1,6 +1,7 @@
 /* Positano.app · pagine «Albo pretorio», «Consiglio comunale», «Mappa» e «La tua zona e notifiche».
    Albo e Consiglio arrivano dall'osservatore dell'Albo pretorio del Comune (Worker, ogni 2 ore) tramite /api/pubblico.
-   Fa sempre fede l'atto pubblicato sul sito del Comune: qui ci sono sintesi e collegamenti. */
+   L'app segnala soltanto: numero, oggetto originale, date e il collegamento all'Albo ufficiale, che fa fede.
+   Nessuna riscrittura degli atti e nessun archivio oltre la pubblicazione (v0.6). */
 (function () {
   'use strict';
 
@@ -60,8 +61,8 @@
     const meta = d ? t('albo.delibera', { o: t(d.organo === 'Giunta' ? 'albo.giunta' : 'albo.consiglio'), n: d.numero, d: A.dateLabel(d.data, { year: 'numeric', month: 'short' }) }) : leggibile(a.categoria);
     let h = '<article class="atto" id="v-a' + esc(a.registro) + '"><p class="atto-meta">' + esc(meta) + (a.pub_a ? ' · ' + esc(t('albo.fino', { d: A.dateLabel(a.pub_a, { month: 'short' }) })) : '') + '</p>';
     h += '<h3>' + esc(titolo) + '</h3>';
-    if (a.breve && A.pick(a.breve)) h += '<p class="breve"><span class="ai-tag">' + esc(t('albo.breve')) + '</span> ' + esc(A.pick(a.breve)) + '</p>';
-    return h + '<p class="src">' + esc(t('albo.registro', { n: a.registro })) + '</p></article>';
+    return h + '<p class="src">' + esc(t('albo.registro', { n: a.registro })) + '</p>' +
+      '<div class="acts"><a class="act" href="' + ALBO_UFFICIALE + '" rel="noopener" aria-label="' + esc(t('albo.apri.n', { n: a.registro })) + '">' + A.icon('link') + '<span>' + esc(t('albo.apri')) + '</span></a></div></article>';
   }
 
   /* ---------- Consiglio comunale ---------- */
@@ -90,24 +91,13 @@
         if (red.diretta_url) h += '<p><a class="btn secondario" href="' + esc(red.diretta_url) + '" rel="noopener">' + esc(t('consiglio.diretta')) + '</a></p>';
       }
       if (red.nota) h += '<p class="callout">' + esc(red.nota) + '</p>';
-      // Delibere raggruppate per seduta
-      const sedute = {};
-      (c.delibere || []).forEach(function (x) { const d = deliberaInfo(x.oggetto); if (!d) return; (sedute[d.data] = sedute[d.data] || []).push(d); });
-      const date = Object.keys(sedute).sort().reverse();
-      if (date.length) {
-        h += '<h2 class="titolo-sez">' + esc(t('consiglio.decisioni')) + '</h2>';
-        date.slice(0, 4).forEach(function (d) {
-          const lista = sedute[d].sort(function (a, b) { return a.numero - b.numero; });
-          h += '<details class="seduta-passata"' + (d === date[0] ? ' open' : '') + '><summary><strong>' + esc(t('consiglio.seduta', { d: A.dateLabel(d, { year: 'numeric' }) })) + '</strong><small>' + esc(t('consiglio.n', { n: lista.length })) + '</small></summary><ol class="delibere">' +
-            lista.map(function (x) { return '<li value="' + esc(x.numero) + '">' + esc(leggibile(x.oggetto)) + '</li>'; }).join('') + '</ol></details>';
-        });
-      }
       if (conv.length) {
         h += '<h2 class="titolo-sez">' + esc(t('consiglio.convocazioni')) + '</h2><div class="menu">' + conv.map(function (x) {
           return '<a class="menu-row" href="' + ALBO_UFFICIALE + '" rel="noopener"><span class="menu-b" style="background:var(--c-istituzionale)"></span><span><strong>' + esc(leggibile(x.oggetto)) + '</strong><small>' +
             esc(t('albo.registro', { n: x.registro })) + '</small></span>' + A.icon('link', 'chev') + '</a>';
         }).join('') + '</div>';
       }
+      h += '<p class="note">' + esc(t('consiglio.atti')) + '</p>';
       h += '<p><a class="btn secondario" href="' + ALBO_UFFICIALE + '" rel="noopener">' + A.icon('link') + ' ' + esc(t('albo.ufficiale')) + '</a></p>';
       return h + fonteSA(A, api) + A.reportLine('consiglio');
     });
