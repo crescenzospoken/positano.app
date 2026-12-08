@@ -1216,6 +1216,78 @@
     "muoversi/taxi-tariffe"
    ],
    "emergenza": false
+  },
+  {
+   "q": "mio figlio non respira bene",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "ho un forte dolore al petto",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "credo sia un ictus, la bocca è storta",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "my husband is choking on food",
+   "lingua": "en",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "she is having a seizure",
+   "lingua": "en",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "mein Vater atmet nicht",
+   "lingua": "de",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "il s'étouffe, que faire",
+   "lingua": "fr",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "mi madre tiene dolor de pecho",
+   "lingua": "es",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118"
+   ],
+   "emergenza": true
   }
  ]
 }
