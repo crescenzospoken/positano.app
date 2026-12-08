@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-05",
+  "aggiornato": "2026-12-08",
   "intro": {
     "it": "Positano si gira a piedi e a scale. Per arrivare e ripartire: bus, traghetto, taxi. L'auto è l'ultima scelta.",
     "en": "Positano is explored on foot and up steps. To arrive and leave: bus, ferry, taxi. A car is the last resort."
@@ -16,21 +16,17 @@
         "en": "Spiaggia Grande pier"
       },
       "orari": [
-        "09:55",
-        "11:30",
-        "12:00",
+        "12:10",
         "13:30",
-        "15:30",
-        "17:00",
-        "18:30"
+        "15:30"
       ],
-      "dal": "2026-10-01",
-      "al": "2026-11-15",
+      "dal": "2026-11-16",
+      "al": "2027-03-31",
       "link": "#muoversi/travelmar",
       "fonte": {
-        "nome": "Travelmar, orario dal 1° ottobre",
-        "url": "https://www.travelmar.it/_download/orari-travelmar-dal-1-ottobre_896.pdf",
-        "data": "2026-10-01"
+        "nome": "Travelmar, orario annuale dal 16 novembre 2026",
+        "url": "https://www.travelmar.it/_download/travelmar-orari-dal-16-nov-2026.pdf",
+        "data": "2026-11-16"
       },
       "verificato": true,
       "tipo": "boat"
@@ -280,6 +276,10 @@
           ],
           "punti": [
             {
+              "it": "Con allerta meteo l'Anas può chiudere la SS163 a Tordigliano, fra Positano e Sorrento: in quei giorni niente bus Positano-Sorrento (le corse Amalfi-Sorrento passano da Agerola). Da Positano (Chiesa Nuova) per Amalfi, feriali: 7:00, 8:35, 9:00, 11:00, 14:30, 17:30, 19:50.",
+              "en": "During weather alerts Anas may close the SS163 at Tordigliano, between Positano and Sorrento: on those days there is no Positano-Sorrento bus (Amalfi-Sorrento buses go via Agerola). From Positano (Chiesa Nuova) to Amalfi, weekdays: 7:00, 8:35, 9:00, 11:00, 14:30, 17:30, 19:50."
+            },
+            {
               "it": "Il biglietto si compra prima di salire: tabacchi, bar o app UnicoCampania. A bordo costa di più.",
               "en": "Buy your ticket before boarding: tobacconists, cafés or the UnicoCampania app. It costs more on board."
             },
@@ -421,13 +421,17 @@
               "en": "Amalfi €10"
             },
             {
-              "it": "Salerno 17 €",
-              "en": "Salerno €17"
+              "it": "Maiori 15 €",
+              "en": "Maiori €15"
+            },
+            {
+              "it": "Cetara e Salerno 17 €",
+              "en": "Cetara and Salerno €17"
             }
           ],
           "nota": {
-            "it": "Da Positano: 9:55, 11:30, 12:00, 13:30, 15:30, 17:00, 18:30 (orario dal 1° ottobre, ancora valido a inizio novembre: l'anno scorso è stato ridotto a metà novembre). Per Minori, Maiori, Cetara e Vietri con cambio ad Amalfi.",
-            "en": "From Positano: 9:55, 11:30, 12:00, 13:30, 15:30, 17:00, 18:30 (timetable from 1 October, still valid in early November: last year it was reduced in mid-November). Minori, Maiori, Cetara and Vietri with a change in Amalfi."
+            "it": "Da Positano (orario dal 16 novembre): 12:10, 13:30, 15:30, tutte via Amalfi, Maiori e Cetara fino a Salerno. Arrivi a Positano: 11:10 e 15:25 da Salerno, 12:30 da Amalfi. Il mare mosso può far saltare le corse.",
+            "en": "From Positano (timetable from 16 November): 12:10, 13:30, 15:30, all via Amalfi, Maiori and Cetara to Salerno. Arrivals in Positano: 11:10 and 15:25 from Salerno, 12:30 from Amalfi. Rough seas can cancel trips."
           },
           "tel": [
             {
@@ -441,9 +445,9 @@
           ],
           "cerca": "traghetto aliscafo amalfi salerno battello",
           "fonte": {
-            "nome": "Travelmar, orario dal 1° ottobre",
-            "url": "https://www.travelmar.it/_download/orari-travelmar-dal-1-ottobre_896.pdf",
-            "data": "2026-10-01"
+            "nome": "Travelmar, orario annuale dal 16 novembre 2026",
+            "url": "https://www.travelmar.it/_download/travelmar-orari-dal-16-nov-2026.pdf",
+            "data": "2026-11-16"
           },
           "verificato": true
         },
