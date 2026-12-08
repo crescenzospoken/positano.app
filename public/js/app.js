@@ -792,6 +792,8 @@
     if (!box || q !== chiediUltima) return;
     const schede = (r.schede || []).map(function (x) { return schedaDaChiave(x.chiave); }).filter(Boolean);
     if (!schede.length) { box.innerHTML = r.ai ? '<p class="chiedi-ai">' + esc(t('chiedi.nessuna')) + '</p>' : ''; return; }
+    const nessuno = document.getElementById('search-none');
+    if (nessuno) nessuno.hidden = true; // ci sono schede: «nessun risultato» confonderebbe
     box.innerHTML = '<h2 class="titolo-sez">' + esc(t('chiedi.titolo')) + '</h2>' +
       '<p class="chiedi-capito">' + esc(t('chiedi.mostro')) + ' ' + esc(schede.map(function (e) { return pick(e.title); }).join(', ')) + '</p>' +
       '<div class="menu">' + schede.map(rigaScheda).join('') + '</div>' +
@@ -834,7 +836,7 @@
     }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 30);
     const attivo = chiediAttivo();
     box.innerHTML = (attivo ? '<div id="chiedi-box" class="chiedi"></div>' : '') + (hits.length ? (attivo ? '<h2 class="titolo-sez">' + esc(t('chiedi.parole')) + '</h2>' : '') + hits.map(function (h) { return rigaScheda(h.e); }).join('')
-      : '<p class="note">' + esc(t('search.none')) + '</p>');
+      : '<p class="note" id="search-none">' + esc(t('search.none')) + '</p>');
     if (attivo) chiedi(q.trim());
   }
   function openSearch() {
