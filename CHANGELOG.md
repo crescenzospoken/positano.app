@@ -3,6 +3,11 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.7.1] · 2026-12-08
+
+### Corretto
+- **Regola del 112 più completa**: ora scatta anche per respiro, soffocamento, dolore al petto, ictus, convulsioni, avvelenamento e reazioni allergiche gravi, in 5 lingue. Prima «mio figlio non respira bene» non portava il 112. Aggiunte 8 domande di emergenza al set di prova (ora 133).
+
 ## [0.7.0] · 2026-12-08
 
 ### Aggiunto
