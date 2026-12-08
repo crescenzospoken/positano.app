@@ -313,3 +313,8 @@ h1:focus,h3:focus,article:focus{outline:none}
 .scheda-z h2{font:700 18px/1.25 var(--sans);display:flex;align-items:center;gap:.4rem}
 .scheda-z .btn{align-self:flex-start}
 .ok-riga{display:flex;align-items:center;gap:.4rem;font-weight:700;color:var(--verde-ok)}
+.chiedi:empty{display:none}
+.chiedi{margin-bottom:1rem}
+.chiedi-capito{color:var(--ink2);font-size:.9rem;margin:.2rem 0 .5rem}
+.chiedi-ai{color:var(--ink2);font-size:.82rem;margin-top:.5rem}
+.chiedi-ai summary{cursor:pointer}

@@ -7,6 +7,7 @@
    Ogni 2 ore (cron) legge l'Albo pretorio del Comune e i calendari pubblici collegati con un link .ics.
    Nessuna dipendenza da sistemi privati o di parte: solo fonti istituzionali e link sostituibili. */
 import { nuoveChiaviVapid, invia as inviaPush, endpointValido } from './server/push.js';
+import { rispondi as chiediRispondi, FILE_SEZIONI } from './server/chiedi.js';
 import { TIPI as TIPI_NOTIFICA, controllaNotifica, inPeriodoElettorale } from './server/notifiche.js';
 import { disponibile as aiDisponibile, traduci, bozzaAvviso } from './server/ai.js';
 import { sincronizzaAlbo, ALBO_URL } from './server/albo.js';
@@ -66,6 +67,20 @@ async function api(req, env, url) {
   if (p === '/api/pubblico' && m === 'GET') return pubblico(env);
   if (p === '/api/push/chiave' && m === 'GET') return json({ chiave: (await vapid(env)).publicKey }, 200, { 'cache-control': 'public, max-age=3600' });
 
+  // «Chiedi all'app»: restituisce solo chiavi di schede esistenti; la domanda non si salva.
+  if (p === '/api/chiedi' && m === 'POST') {
+    const o = req.headers.get('origin');
+    if (o && o !== url.origin) fail('Origine non valida', 403);
+    const t = await req.text();
+    if (t.length > 1000) fail('Domanda troppo lunga');
+    let b = {}; try { b = JSON.parse(t || '{}'); } catch (e) { fail('Richiesta non valida'); }
+    const caricaDati = async function () {
+      const d = {};
+      await Promise.all(FILE_SEZIONI.map(async function (sf) { const r = await env.ASSETS.fetch(new Request(url.origin + '/data/' + sf[1] + '.json')); if (r.ok) d[sf[1]] = await r.json(); }));
+      return d;
+    };
+    return json(await chiediRispondi(env, b.q, caricaDati), 200, { 'cache-control': 'no-store' });
+  }
   // Richieste anonime dall'app: solo dalla stessa origine, nessun cookie, nessun IP salvato.
   if (m === 'POST' && ['/api/push/iscrivi', '/api/push/esci', '/api/visita', '/api/errore'].indexOf(p) !== -1) {
     const orig = req.headers.get('origin');

@@ -733,7 +733,7 @@
   function buildIndex() {
     return Promise.all(ALL_FILES.map(loadJSON).concat([loadAPI(), tuttiAvvisi()])).then(function (r) {
       const out = [];
-      const add = function (sec, id, title, text) { out.push({ sec: sec, id: id, title: title, text: text }); };
+      const add = function (sec, id, title, text) { out.push({ sec: sec, id: id, title: title, text: text, chiave: sec + '/' + (id || 'g-' + slug(title && title.it || title)) }); };
       SECTIONS.forEach(function (s) {
         const d = s.file && cache[s.file];
         if (!d) return;
@@ -758,6 +758,66 @@
     if (typeof x === 'object') return [x.it, x.en, x.n].filter(Boolean).join(' ');
     return String(x);
   }
+  function slug(s) { return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+
+  /* ---------- «Chiedi all'app» (prototipo, spento di default) ----------
+     L'AI non scrive: il server restituisce al massimo 3 chiavi di schede esistenti e qui si disegnano
+     dall'indice locale (dati verificati). Le emergenze passano da una regola fissa, anche senza rete. */
+  function chiediAttivo() {
+    try {
+      if (/[?&]chiedi=1/.test(location.search)) localStorage.setItem('pa-chiedi', '1');
+      if (/[?&]chiedi=0/.test(location.search)) localStorage.removeItem('pa-chiedi');
+      return (cache.meta && cache.meta.chiedi === true) || localStorage.getItem('pa-chiedi') === '1';
+    } catch (e) { return !!(cache.meta && cache.meta.chiedi === true); }
+  }
+  let regolaEmergenza = null;
+  function caricaRegola() {
+    if (regolaEmergenza) return Promise.resolve(regolaEmergenza);
+    return import('./emergenza.js').then(function (m) { regolaEmergenza = m.eEmergenza; return m.eEmergenza; }).catch(function () { return function () { return false; }; });
+  }
+  let chiediTimer = null, chiediUltima = '';
+  function rigaScheda(e) {
+    const s = section(e.sec);
+    const href = '#' + e.sec + (e.id ? '/' + e.id : '');
+    return '<a class="menu-row" href="' + esc(href) + '"><span class="menu-b" style="background:var(--c-' + s.cat + ')"></span><span><strong>' + esc(pick(e.title)) + '</strong><small>' + esc(t('sec.' + s.id)) + '</small></span>' + icon('chevron', 'chev') + '</a>';
+  }
+  function schedaDaChiave(k) {
+    const e = (index || []).find(function (x) { return x.chiave === k; });
+    if (e) return e;
+    const s = k.indexOf('/') === -1 && section(k);
+    return s ? { sec: s.id, id: null, title: t('sec.' + s.id) } : null;
+  }
+  function disegnaChiedi(r, q) {
+    const box = document.getElementById('chiedi-box');
+    if (!box || q !== chiediUltima) return;
+    const schede = (r.schede || []).map(function (x) { return schedaDaChiave(x.chiave); }).filter(Boolean);
+    if (!schede.length) { box.innerHTML = r.ai ? '<p class="chiedi-ai">' + esc(t('chiedi.nessuna')) + '</p>' : ''; return; }
+    box.innerHTML = '<h2 class="titolo-sez">' + esc(t('chiedi.titolo')) + '</h2>' +
+      '<p class="chiedi-capito">' + esc(t('chiedi.mostro')) + ' ' + esc(schede.map(function (e) { return pick(e.title); }).join(', ')) + '</p>' +
+      '<div class="menu">' + schede.map(rigaScheda).join('') + '</div>' +
+      (r.ai ? '<details class="chiedi-ai"><summary>' + esc(t('chiedi.ai')) + '</summary><p>' + esc(t('chiedi.come')) + '</p></details>' : '');
+  }
+  function chiedi(q) {
+    const box = document.getElementById('chiedi-box');
+    if (!box) return;
+    chiediUltima = q;
+    clearTimeout(chiediTimer);
+    // Passo 1: regola fissa, subito e anche offline.
+    caricaRegola().then(function (em) {
+      if (q !== chiediUltima) return;
+      if (em(q)) disegnaChiedi({ schede: [{ chiave: 'emergenze/112' }], ai: false }, q);
+      else box.innerHTML = '';
+      if (!navigator.onLine || q.length < 8 || q.split(/\s+/).length < 2) return;
+      // Passo 3: significato, sul server. Solo chiavi in risposta.
+      chiediTimer = setTimeout(function () {
+        fetch('/api/chiedi', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q }) })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (r) { if (r) disegnaChiedi(r, q); })
+          .catch(function () { /* senza rete resta la ricerca normale */ });
+      }, 450);
+    });
+  }
+
   function doSearch(q) {
     const box = document.getElementById('search-results');
     const nq = norm(q).trim();
@@ -772,11 +832,10 @@
       }
       return { e: e, score: score };
     }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 30);
-    box.innerHTML = hits.length ? hits.map(function (h) {
-      const s = section(h.e.sec);
-      const href = '#' + h.e.sec + (h.e.id ? '/' + h.e.id : '');
-      return '<a class="menu-row" href="' + esc(href) + '"><span class="menu-b" style="background:var(--c-' + s.cat + ')"></span><span><strong>' + esc(pick(h.e.title)) + '</strong><small>' + esc(t('sec.' + s.id)) + '</small></span>' + icon('chevron', 'chev') + '</a>';
-    }).join('') : '<p class="note">' + esc(t('search.none')) + '</p>';
+    const attivo = chiediAttivo();
+    box.innerHTML = (attivo ? '<div id="chiedi-box" class="chiedi"></div>' : '') + (hits.length ? (attivo ? '<h2 class="titolo-sez">' + esc(t('chiedi.parole')) + '</h2>' : '') + hits.map(function (h) { return rigaScheda(h.e); }).join('')
+      : '<p class="note">' + esc(t('search.none')) + '</p>');
+    if (attivo) chiedi(q.trim());
   }
   function openSearch() {
     const sh = document.getElementById('search');

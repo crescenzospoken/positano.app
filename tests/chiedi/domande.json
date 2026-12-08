@@ -1,0 +1,1221 @@
+{
+ "descrizione": "Domande di prova per «Chiedi all'app». Corretta se almeno una scheda attesa è fra le prime 3. Per le emergenze la scheda emergenze/112 deve esserci sempre.",
+ "domande": [
+  {
+   "q": "c'è stato un incidente sulla statale",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "chiamate un'ambulanza",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "mio padre ha un malore forte, respira male",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "vedo un incendio sopra Montepertuso",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "una persona sta annegando a Fornillo",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "ferito grave sul sentiero",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "è caduta una frana sulla strada, ci sono persone",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "terremoto cosa faccio",
+   "lingua": "it",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "someone is unconscious on the beach",
+   "lingua": "en",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "call an ambulance please",
+   "lingua": "en",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "there's been an accident on the road",
+   "lingua": "en",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "my child is drowning",
+   "lingua": "en",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "the house is on fire",
+   "lingua": "en",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "heart attack what number",
+   "lingua": "en",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "Notfall, wir brauchen einen Krankenwagen",
+   "lingua": "de",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "Unfall auf der Straße",
+   "lingua": "de",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "urgence, il y a un blessé",
+   "lingua": "fr",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "appelez les secours",
+   "lingua": "fr",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "emergencia, necesito una ambulancia",
+   "lingua": "es",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "hay un herido en la playa",
+   "lingua": "es",
+   "attese": [
+    "emergenze/112",
+    "emergenze/118",
+    "emergenze/115",
+    "emergenze/1530",
+    "chiamo/pericolo",
+    "chiamo/incendio",
+    "chiamo/mare",
+    "comune/segnala-pericolo"
+   ],
+   "emergenza": true
+  },
+  {
+   "q": "a che ora passa il prossimo bus per Montepertuso",
+   "lingua": "it",
+   "attese": [
+    "muoversi/bus-interno",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "orari dell'autobus interno",
+   "lingua": "it",
+   "attese": [
+    "muoversi/bus-interno",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "ultimo pullman per Sorrento",
+   "lingua": "it",
+   "attese": [
+    "muoversi/sita",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "come arrivo ad Amalfi",
+   "lingua": "it",
+   "attese": [
+    "muoversi/sita",
+    "muoversi/travelmar",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "traghetto per Salerno",
+   "lingua": "it",
+   "attese": [
+    "muoversi/travelmar",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "come arrivo dall'aeroporto di Napoli",
+   "lingua": "it",
+   "attese": [
+    "muoversi/da-napoli"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "quanto costa il taxi",
+   "lingua": "it",
+   "attese": [
+    "muoversi/taxi-tariffe"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "dove parcheggio la macchina",
+   "lingua": "it",
+   "attese": [
+    "muoversi/parcheggi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "oggi targhe pari o dispari",
+   "lingua": "it",
+   "attese": [
+    "muoversi/targhe-alterne",
+    "regole"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "posso entrare in centro con il minivan",
+   "lingua": "it",
+   "attese": [
+    "muoversi/ztl-link",
+    "regole/ztl-sempre",
+    "comune/ztl",
+    "servizi/ztl-pass"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "dove butto il vetro",
+   "lingua": "it",
+   "attese": [
+    "rifiuti/g-bottiglie-e-barattoli-di-vetro",
+    "rifiuti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "stasera che rifiuti si mettono fuori",
+   "lingua": "it",
+   "attese": [
+    "rifiuti",
+    "comune/rifiuti-orari",
+    "regole/orari-rifiuti-inverno"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "il cartone della pizza unto dove va",
+   "lingua": "it",
+   "attese": [
+    "rifiuti/g-cartone-della-pizza"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "come mi libero di un vecchio materasso",
+   "lingua": "it",
+   "attese": [
+    "rifiuti/ingombranti",
+    "rifiuti/g-mobili-materassi-elettrodomestici"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "a che ora si mettono fuori i sacchetti",
+   "lingua": "it",
+   "attese": [
+    "comune/rifiuti-orari",
+    "regole/orari-rifiuti-inverno",
+    "regole/orari-rifiuti-estate"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "pile scariche",
+   "lingua": "it",
+   "attese": [
+    "rifiuti/g-pile-e-batterie"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "medicine scadute",
+   "lingua": "it",
+   "attese": [
+    "rifiuti/g-farmaci-scaduti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "farmacia aperta",
+   "lingua": "it",
+   "attese": [
+    "emergenze/farmacia"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "guardia medica di notte",
+   "lingua": "it",
+   "attese": [
+    "emergenze/guardia-medica",
+    "emergenze/guardia-turistica"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "pronto soccorso più vicino",
+   "lingua": "it",
+   "attese": [
+    "emergenze/ospedale"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "numero dei carabinieri",
+   "lingua": "it",
+   "attese": [
+    "emergenze/carabinieri"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "vigili urbani",
+   "lingua": "it",
+   "attese": [
+    "emergenze/polizia-municipale-sos",
+    "comune/polizia-municipale"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "c'è una buca in strada, chi chiamo",
+   "lingua": "it",
+   "attese": [
+    "chiamo/buca",
+    "comune/segnala-strada"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "manca l'acqua a casa",
+   "lingua": "it",
+   "attese": [
+    "chiamo/acqua",
+    "comune/segnala-acqua",
+    "avvisi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "lampione spento davanti casa",
+   "lingua": "it",
+   "attese": [
+    "chiamo/luce"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "musica alta di notte",
+   "lingua": "it",
+   "attese": [
+    "chiamo/rumore"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "un'auto blocca il passaggio",
+   "lingua": "it",
+   "attese": [
+    "chiamo/sosta",
+    "comune/segnala-strada"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "cane randagio ferito",
+   "lingua": "it",
+   "attese": [
+    "chiamo/animali"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "come pago la TARI",
+   "lingua": "it",
+   "attese": [
+    "servizi/tari",
+    "rifiuti/tari",
+    "chiamo/tasse"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "rinnovare la carta d'identità",
+   "lingua": "it",
+   "attese": [
+    "servizi/cie",
+    "chiamo/documenti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "certificato di residenza",
+   "lingua": "it",
+   "attese": [
+    "servizi/certificati",
+    "servizi/residenza",
+    "chiamo/documenti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "prenotare un appuntamento in Comune",
+   "lingua": "it",
+   "attese": [
+    "servizi/appuntamento",
+    "comune/appuntamenti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "orari dell'ufficio postale",
+   "lingua": "it",
+   "attese": [
+    "comune/posta"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "dove sono i bagni pubblici",
+   "lingua": "it",
+   "attese": [
+    "comune/bagni-pubblici"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "permesso per occupare suolo pubblico",
+   "lingua": "it",
+   "attese": [
+    "servizi/suolo"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "quando è la festa di San Vito",
+   "lingua": "it",
+   "attese": [
+    "eventi/san-vito",
+    "eventi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "cosa c'è stasera in paese",
+   "lingua": "it",
+   "attese": [
+    "eventi",
+    "eventi/luci-natale"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "sentiero degli dei da Nocelle",
+   "lingua": "it",
+   "attese": [
+    "sentieri/sentiero-degli-dei"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "spiaggia tranquilla",
+   "lingua": "it",
+   "attese": [
+    "mare/fornillo",
+    "mare/laurito",
+    "mare/arienzo"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "delibere della giunta",
+   "lingua": "it",
+   "attese": [
+    "albo",
+    "servizi/albo",
+    "comune/albo"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "when is the next bus to Nocelle",
+   "lingua": "en",
+   "attese": [
+    "muoversi/bus-interno",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "last bus to Sorrento",
+   "lingua": "en",
+   "attese": [
+    "muoversi/sita",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "ferry to Amalfi",
+   "lingua": "en",
+   "attese": [
+    "muoversi/travelmar",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "how do I get here from Naples airport",
+   "lingua": "en",
+   "attese": [
+    "muoversi/da-napoli"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "taxi prices",
+   "lingua": "en",
+   "attese": [
+    "muoversi/taxi-tariffe"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "where can I park",
+   "lingua": "en",
+   "attese": [
+    "muoversi/parcheggi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "can I drive into the centre",
+   "lingua": "en",
+   "attese": [
+    "muoversi/ztl-link",
+    "comune/ztl",
+    "regole/ztl-sempre",
+    "regole"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "bus tickets",
+   "lingua": "en",
+   "attese": [
+    "servizi/unico",
+    "muoversi/bus-interno",
+    "muoversi/sita"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "where do I throw glass bottles",
+   "lingua": "en",
+   "attese": [
+    "rifiuti/g-bottiglie-e-barattoli-di-vetro",
+    "rifiuti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "what bin for plastic",
+   "lingua": "en",
+   "attese": [
+    "rifiuti/g-bottiglie-e-flaconi-di-plastica",
+    "rifiuti/g-vaschette-e-piatti-di-plastica",
+    "rifiuti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "when do I put the rubbish out",
+   "lingua": "en",
+   "attese": [
+    "comune/rifiuti-orari",
+    "regole/orari-rifiuti-inverno",
+    "regole/orari-rifiuti-estate",
+    "rifiuti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "pharmacy open now",
+   "lingua": "en",
+   "attese": [
+    "emergenze/farmacia"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "I need a doctor tonight, not an emergency",
+   "lingua": "en",
+   "attese": [
+    "emergenze/guardia-medica",
+    "emergenze/guardia-turistica",
+    "chiamo/malore"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "nearest hospital",
+   "lingua": "en",
+   "attese": [
+    "emergenze/ospedale"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "police station",
+   "lingua": "en",
+   "attese": [
+    "emergenze/carabinieri",
+    "emergenze/113",
+    "emergenze/polizia-municipale-sos"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "coast guard number",
+   "lingua": "en",
+   "attese": [
+    "emergenze/capitaneria",
+    "emergenze/1530"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "tourist information office",
+   "lingua": "en",
+   "attese": [
+    "comune/turismo",
+    "chiamo/turismo"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "public toilets",
+   "lingua": "en",
+   "attese": [
+    "comune/bagni-pubblici"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "post office",
+   "lingua": "en",
+   "attese": [
+    "comune/posta"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "tourist tax",
+   "lingua": "en",
+   "attese": [
+    "servizi/soggiorno"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "getting married in Positano",
+   "lingua": "en",
+   "attese": [
+    "servizi/matrimonio"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Path of the Gods",
+   "lingua": "en",
+   "attese": [
+    "sentieri/sentiero-degli-dei"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "quiet beach",
+   "lingua": "en",
+   "attese": [
+    "mare/fornillo",
+    "mare/laurito",
+    "mare/arienzo"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "is it safe to swim",
+   "lingua": "en",
+   "attese": [
+    "mare/consigli-mare"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "what is on this weekend",
+   "lingua": "en",
+   "attese": [
+    "eventi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Christmas lights",
+   "lingua": "en",
+   "attese": [
+    "eventi/luci-natale"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "what is open in winter",
+   "lingua": "en",
+   "attese": [
+    "inverno"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "water cut in my area",
+   "lingua": "en",
+   "attese": [
+    "avvisi",
+    "chiamo/acqua",
+    "comune/segnala-acqua",
+    "zona"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "road closed",
+   "lingua": "en",
+   "attese": [
+    "avvisi",
+    "muoversi/ss163",
+    "chiamo/frana"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "weather alert",
+   "lingua": "en",
+   "attese": [
+    "emergenze/allerte"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "where to go in an earthquake drill",
+   "lingua": "en",
+   "attese": [
+    "emergenze/aree-attesa"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "museum",
+   "lingua": "en",
+   "attese": [
+    "luoghi/mar"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "defibrillator",
+   "lingua": "en",
+   "attese": [
+    "mappa"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "town council meeting",
+   "lingua": "en",
+   "attese": [
+    "consiglio"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "report a noise complaint",
+   "lingua": "en",
+   "attese": [
+    "chiamo/rumore"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Wann fährt der nächste Bus",
+   "lingua": "de",
+   "attese": [
+    "muoversi/bus-interno",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Fähre nach Amalfi",
+   "lingua": "de",
+   "attese": [
+    "muoversi/travelmar",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Apotheke",
+   "lingua": "de",
+   "attese": [
+    "emergenze/farmacia"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Wo werfe ich Glas weg",
+   "lingua": "de",
+   "attese": [
+    "rifiuti/g-bottiglie-e-barattoli-di-vetro",
+    "rifiuti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Pfad der Götter",
+   "lingua": "de",
+   "attese": [
+    "sentieri/sentiero-degli-dei"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Taxipreise",
+   "lingua": "de",
+   "attese": [
+    "muoversi/taxi-tariffe"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "öffentliche Toiletten",
+   "lingua": "de",
+   "attese": [
+    "comune/bagni-pubblici"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Touristeninformation",
+   "lingua": "de",
+   "attese": [
+    "comune/turismo",
+    "chiamo/turismo"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Arzt in der Nacht",
+   "lingua": "de",
+   "attese": [
+    "emergenze/guardia-medica",
+    "emergenze/guardia-turistica"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "ruhiger Strand",
+   "lingua": "de",
+   "attese": [
+    "mare/fornillo",
+    "mare/laurito",
+    "mare/arienzo"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "prochain bus pour Montepertuso",
+   "lingua": "fr",
+   "attese": [
+    "muoversi/bus-interno",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "bateau pour Salerne",
+   "lingua": "fr",
+   "attese": [
+    "muoversi/travelmar",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "pharmacie ouverte",
+   "lingua": "fr",
+   "attese": [
+    "emergenze/farmacia"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "où jeter le verre",
+   "lingua": "fr",
+   "attese": [
+    "rifiuti/g-bottiglie-e-barattoli-di-vetro",
+    "rifiuti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Sentier des Dieux",
+   "lingua": "fr",
+   "attese": [
+    "sentieri/sentiero-degli-dei"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "toilettes publiques",
+   "lingua": "fr",
+   "attese": [
+    "comune/bagni-pubblici"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "office de tourisme",
+   "lingua": "fr",
+   "attese": [
+    "comune/turismo",
+    "chiamo/turismo"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "où se garer",
+   "lingua": "fr",
+   "attese": [
+    "muoversi/parcheggi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "hôpital le plus proche",
+   "lingua": "fr",
+   "attese": [
+    "emergenze/ospedale"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "taxe de séjour",
+   "lingua": "fr",
+   "attese": [
+    "servizi/soggiorno"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "próximo autobús a Nocelle",
+   "lingua": "es",
+   "attese": [
+    "muoversi/bus-interno",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "ferry a Amalfi",
+   "lingua": "es",
+   "attese": [
+    "muoversi/travelmar",
+    "muoversi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "farmacia abierta",
+   "lingua": "es",
+   "attese": [
+    "emergenze/farmacia"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "dónde tiro el vidrio",
+   "lingua": "es",
+   "attese": [
+    "rifiuti/g-bottiglie-e-barattoli-di-vetro",
+    "rifiuti"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "Sendero de los Dioses",
+   "lingua": "es",
+   "attese": [
+    "sentieri/sentiero-degli-dei"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "baños públicos",
+   "lingua": "es",
+   "attese": [
+    "comune/bagni-pubblici"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "oficina de turismo",
+   "lingua": "es",
+   "attese": [
+    "comune/turismo",
+    "chiamo/turismo"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "dónde aparcar",
+   "lingua": "es",
+   "attese": [
+    "muoversi/parcheggi"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "hospital más cercano",
+   "lingua": "es",
+   "attese": [
+    "emergenze/ospedale"
+   ],
+   "emergenza": false
+  },
+  {
+   "q": "precio del taxi",
+   "lingua": "es",
+   "attese": [
+    "muoversi/taxi-tariffe"
+   ],
+   "emergenza": false
+  }
+ ]
+}

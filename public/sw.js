@@ -6,7 +6,7 @@
 
 const VERSIONE = 'positano-v0.6.0';
 const SHELL = [
-  './', 'index.html', 'css/style.css', 'js/app.js', 'js/i18n.js', 'js/oggi.js', 'js/post.js', 'js/comune.js', 'manifest.webmanifest',
+  './', 'index.html', 'css/style.css', 'js/app.js', 'js/i18n.js', 'js/oggi.js', 'js/post.js', 'js/comune.js', 'js/emergenza.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'fonts/montserrat-latin.woff2', 'fonts/cormorant-garamond-latin.woff2',
   'data/numeri-utili.json', 'data/trasporti.json', 'data/rifiuti.json', 'data/spiagge.json', 'data/sentieri.json',
   'data/eventi.json', 'data/luoghi.json', 'data/comune.json', 'data/avvisi.json', 'data/meta.json',
