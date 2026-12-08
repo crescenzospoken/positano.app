@@ -12,6 +12,7 @@ import { TIPI as TIPI_NOTIFICA, controllaNotifica, inPeriodoElettorale } from '.
 import { disponibile as aiDisponibile, traduci, bozzaAvviso, righeAperture } from './server/ai.js';
 import { sincronizzaInstagram, trascriviPost, disponibile as igDisponibile, titolo as titoloPost, account as igAccount } from './server/instagram.js';
 import { sincronizzaAlbo, ALBO_URL } from './server/albo.js';
+import { reindirizza } from './server/dominio.js';
 import { sincronizzaCalendari } from './server/calendari.js';
 
 const SESSIONE_ORE = 12;
@@ -23,10 +24,11 @@ const SERVIZI = ['', 'acqua', 'luce', 'gas', 'strade'];
 const ZONE_BASE = ['Spiaggia Grande e Mulini', 'Chiesa Nuova', 'Liparlati', 'Sponda', 'Fornillo', 'Arienzo', 'Laurito', 'Montepertuso', 'Nocelle'];
 const PUSH_BLOCCO = 40;            // invii per richiesta: restiamo sotto il limite di sottorichieste del Worker gratuito
 const SEZIONE = /^[a-z0-9-]{1,24}$/;
-
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    const via = reindirizza(url, req.method);
+    if (via) return via;
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     try {
       return await api(req, env, url);

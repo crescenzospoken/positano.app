@@ -9,6 +9,12 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versionin
 - **Instagram del Comune in redazione** (in prova): ogni 2 ore il Worker legge i post pubblici di `@comunepositanoofficial` con l'API ufficiale di Meta, e Workers AI (Llama 4 Scout) trascrive il testo nelle slide. In `/admin › Proposte` ogni post può diventare un avviso o, per i calendari dei locali, l'elenco di «Aperti d'inverno»: le righe sono preparate in automatico e la redazione le controlla prima di importarle. Lettore di prova: account business di CREO, da sostituire prima della pubblicazione (`docs/legale.md` § 13).
 - **Importa un elenco** può sostituire l'elenco attuale in un solo passaggio: se una riga non va, non cambia nulla, e i locali tolti restano nel registro.
 
+## [0.7.3] · 2026-12-08
+
+### Aggiornato
+- **Dominio positanoapp.cre.cy**: dichiarato nel `wrangler.jsonc`; positano.cre.cy e positano-app.crescy.workers.dev rimandano lì (301 per GET/HEAD, 308 per il resto, percorso e query conservati). Le anteprime dei rami restano sui loro indirizzi.
+- **Riga del 112 più sobria**: non più il riquadro rosso in cima alla home ma una riga chiara («Emergenze: 112»), verso il fondo. Torna rossa e in alto solo nella modalità Allerta (allerta meteo arancione o rossa). La sezione Emergenze resta com'è.
+
 ## [0.7.2] · 2026-12-08
 
 ### Aggiornato

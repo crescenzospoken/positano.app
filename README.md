@@ -2,7 +2,7 @@
 
 **La guida civica di Positano** — un bene comune digitale, open source, per chi a Positano vive e per chi la visita.
 
-🌐 **App online:** [positano-app.crescy.workers.dev](https://positano-app.crescy.workers.dev) *(in attesa del dominio positano.app)*
+🌐 **App online:** [positanoapp.cre.cy](https://positanoapp.cre.cy)
 
 > 🇬🇧 *Positano.app is an open source civic Progressive Web App for the town of Positano (Amalfi Coast, Italy): emergency numbers, transport, waste collection, beaches, trails and events, in Italian and English, offline-first, with no ads and no tracking. Licensed under EUPL-1.2. Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).*
 

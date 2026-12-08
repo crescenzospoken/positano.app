@@ -4,7 +4,7 @@
 publiccodeYmlVersion: "0.4"
 name: Positano.app
 url: "https://github.com/crescenzospoken/positano.app"
-landingURL: "https://positano.app"
+landingURL: "https://positanoapp.cre.cy"
 softwareType: standalone/web
 platforms:
   - web
