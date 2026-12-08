@@ -1,48 +1,48 @@
 {
- "aggiornato": "2026-12-08T05:00:24.091Z",
+ "aggiornato": "2026-12-08T18:22:08.849Z",
  "fonte": {
   "nome": "Open-Meteo (CC BY 4.0)",
   "url": "https://open-meteo.com/"
  },
  "ora": {
-  "temperatura": 7.2,
-  "percepita": 4.3,
+  "temperatura": 9.7,
+  "percepita": 7.2,
   "pioggia": 0,
-  "codice": 0,
-  "vento": 7.2,
-  "raffiche": 14.8
+  "codice": 1,
+  "vento": 5.9,
+  "raffiche": 16.6
  },
  "giorni": [
   {
    "data": "2026-12-08",
    "codice": 2,
-   "max": 11.1,
-   "min": 7.2,
+   "max": 11.3,
+   "min": 6.9,
    "pioggia_prob": 0,
-   "vento_max": 8.1,
-   "onde_max": 0.24
+   "vento_max": 8.2,
+   "onde_max": 0.32
   },
   {
    "data": "2026-12-09",
    "codice": 3,
-   "max": 13.4,
-   "min": 9.1,
-   "pioggia_prob": 5,
-   "vento_max": 8.1,
-   "onde_max": 0.38
+   "max": 12.8,
+   "min": 9.8,
+   "pioggia_prob": 13,
+   "vento_max": 7.1,
+   "onde_max": 0.28
   },
   {
    "data": "2026-12-10",
    "codice": 3,
-   "max": 13.8,
-   "min": 10.7,
-   "pioggia_prob": 0,
-   "vento_max": 7.7,
+   "max": 13.5,
+   "min": 10.4,
+   "pioggia_prob": 10,
+   "vento_max": 7.4,
    "onde_max": 0.7
   }
  ],
  "mare": {
-  "onde": 0.12,
-  "acqua": 18.5
+  "onde": 0.06,
+  "acqua": 18.4
  }
 }
