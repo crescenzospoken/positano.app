@@ -252,6 +252,8 @@ h1:focus,h3:focus,article:focus{outline:none}
 .search-head input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .search-results{overflow:auto;padding:1rem;max-width:760px;width:100%;margin:0 auto}
 .search-results .menu-row{background:var(--carta);border:1px solid var(--bordo);margin-bottom:.5rem}
+.search-results .menu .menu-row{border:0;border-top:1px solid var(--bordo);margin-bottom:0}
+.search-results .menu .menu-row:first-child{border-top:0}
 
 .prose{display:flex;flex-direction:column;gap:.7rem;max-width:66ch}
 .prose h2{font:700 20px/1.25 var(--sans);margin-top:.8rem}
