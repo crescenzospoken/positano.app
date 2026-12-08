@@ -7,6 +7,7 @@
    Ogni 2 ore (cron) legge l'Albo pretorio del Comune e i calendari pubblici collegati con un link .ics.
    Nessuna dipendenza da sistemi privati o di parte: solo fonti istituzionali e link sostituibili. */
 import { nuoveChiaviVapid, invia as inviaPush, endpointValido } from './server/push.js';
+import { TIPI as TIPI_NOTIFICA, controllaNotifica, inPeriodoElettorale } from './server/notifiche.js';
 import { disponibile as aiDisponibile, traduci, bozzaAvviso } from './server/ai.js';
 import { sincronizzaAlbo, ALBO_URL } from './server/albo.js';
 import { sincronizzaCalendari } from './server/calendari.js';
@@ -56,6 +57,7 @@ function json(obj, status, headers) {
 }
 
 const ora = () => new Date().toISOString();
+const oggiRoma = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 async function api(req, env, url) {
@@ -110,10 +112,11 @@ async function api(req, env, url) {
   if (r && m === 'DELETE') return elimina(env, utente, 'avvisi', Number(r[1]));
 
   if (p === '/api/config' && m === 'GET') {
-    const c = await Promise.all(['stagione', 'home', 'canali', 'consiglio', 'zone', 'calendari'].map(function (k) { return leggiConfig(env, k); }));
-    return json({ stagione: c[0], home: c[1], canali: c[2] || {}, consiglio: c[3] || {}, zone: c[4] || ZONE_BASE, calendari: c[5] || [], servizi: SERVIZI.slice(1) });
+    const c = await Promise.all(['stagione', 'home', 'canali', 'consiglio', 'zone', 'calendari', 'periodo_elettorale'].map(function (k) { return leggiConfig(env, k); }));
+    return json({ stagione: c[0], home: c[1], canali: c[2] || {}, consiglio: c[3] || {}, zone: c[4] || ZONE_BASE, calendari: c[5] || [], periodo_elettorale: c[6] || null,
+      elettorale_ora: inPeriodoElettorale(c[6], oggiRoma()), tipi_notifica: TIPI_NOTIFICA, servizi: SERVIZI.slice(1) });
   }
-  r = p.match(/^\/api\/config\/(stagione|home|canali|consiglio|zone|calendari)$/);
+  r = p.match(/^\/api\/config\/(stagione|home|canali|consiglio|zone|calendari|periodo_elettorale)$/);
   if (r && m === 'PUT') return salvaConfig(req, env, utente, r[1]);
 
   if (p === '/api/proposte' && m === 'GET') return proposte(env, url);
@@ -146,7 +149,7 @@ async function api(req, env, url) {
 
 /* ---------- lettura pubblica ---------- */
 async function pubblico(env) {
-  const [locali, avvisi, stagione, home, cal, canali, consiglio, zone, brevi, albo, convocazioni, delibere, alboStato] = await Promise.all([
+  const [locali, avvisi, stagione, home, cal, canali, consiglio, zone, albo, convocazioni, alboStato] = await Promise.all([
     env.DB.prepare('SELECT id, nome, categoria, zona, indirizzo, telefono, nota, periodi, aggiornato FROM locali WHERE visibile = 1 ORDER BY nome COLLATE NOCASE').all(),
     env.DB.prepare("SELECT * FROM avvisi WHERE visibile = 1 AND al >= date('now', '-30 day') ORDER BY priorita DESC, dal DESC").all(),
     leggiConfig(env, 'stagione'),
@@ -155,14 +158,10 @@ async function pubblico(env) {
     leggiConfig(env, 'canali'),
     leggiConfig(env, 'consiglio'),
     leggiConfig(env, 'zone'),
-    env.DB.prepare("SELECT b.registro, b.it, b.en FROM albo_breve b JOIN albo a ON a.registro = b.registro WHERE a.pub_a >= date('now')").all(),
     env.DB.prepare("SELECT albo_id, registro, oggetto, categoria, data_atto, pub_da, pub_a FROM albo WHERE pub_a >= date('now') AND categoria NOT LIKE 'CONVOCAZIONE%' ORDER BY pub_da DESC, albo_id DESC LIMIT 150").all(),
-    env.DB.prepare("SELECT albo_id, registro, oggetto, pub_da, pub_a FROM albo WHERE categoria LIKE 'CONVOCAZIONE CONSIGLIO%' ORDER BY pub_da DESC, albo_id DESC LIMIT 3").all(),
-    env.DB.prepare("SELECT albo_id, registro, oggetto, data_atto, pub_da FROM albo WHERE categoria = 'Delibere di Consiglio' ORDER BY pub_da DESC, registro DESC LIMIT 40").all(),
+    env.DB.prepare("SELECT albo_id, registro, oggetto, pub_da, pub_a FROM albo WHERE categoria LIKE 'CONVOCAZIONE CONSIGLIO%' AND pub_a >= date('now') ORDER BY pub_da DESC, albo_id DESC LIMIT 3").all(),
     leggiConfig(env, 'albo_stato')
   ]);
-  const breve = {};
-  brevi.results.forEach(function (b) { breve[b.registro] = { it: b.it, en: b.en }; });
   const ev = cal || {};
   return json({
     generato: ora(),
@@ -171,8 +170,8 @@ async function pubblico(env) {
     home: home,
     zone: zone || ZONE_BASE,
     canali: canali || {},
-    albo: albo.results.map(function (a) { return Object.assign({}, a, { breve: breve[a.registro] || null }); }),
-    consiglio: { redazione: consiglio || {}, convocazioni: convocazioni.results, delibere: delibere.results },
+    albo: albo.results,
+    consiglio: { redazione: consiglio || {}, convocazioni: convocazioni.results },
     feste: ev.eventi || [],
     fonti: { albo: alboStato ? alboStato.letto : null, albo_url: ALBO_URL, calendari: ev.letto || null }
   }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
@@ -419,6 +418,12 @@ async function salvaConfig(req, env, u, chiave) {
       if (!u) fail('Ogni calendario ha bisogno del link .ics (https://…)');
       return { nome: testo(c.nome, 60) || 'Calendario', url: u };
     });
+  } else if (chiave === 'periodo_elettorale') {
+    if (!b.dal && !b.al) v = null;
+    else {
+      if (!ISO.test(b.dal || '') || !ISO.test(b.al || '') || b.al < b.dal) fail('Controlla le date del periodo elettorale');
+      v = { dal: b.dal, al: b.al, nota: testo(b.nota, 120) };
+    }
   } else if (chiave === 'zone') {
     v = (Array.isArray(b.zone) ? b.zone : []).map(function (z) { return testo(z, 40); }).filter(Boolean).slice(0, 30);
     if (!v.length) fail('Serve almeno una zona');
@@ -491,8 +496,10 @@ async function statoNotifiche(env) {
 
 async function nuovoInvio(req, env, u) {
   const b = await leggiJSON(req);
-  const v = { titolo: testo(b.titolo, 80), testo: testo(b.testo, 240), url: testo(b.url, 120), zona: testo(b.zona, 40) };
+  const v = { titolo: testo(b.titolo, 80), testo: testo(b.testo, 240), url: testo(b.url, 120), zona: testo(b.zona, 40), tipo: testo(b.tipo, 20), indispensabile: b.indispensabile === true };
   if (!v.titolo) fail('Il titolo è obbligatorio');
+  const regola = controllaNotifica(v, await leggiConfig(env, 'periodo_elettorale'), oggiRoma());
+  if (regola) fail(regola);
   if (v.url && !/^#[a-z0-9/-]*$/.test(v.url)) fail('Il link deve essere una pagina dell\'app, per esempio #avvisi');
   const zoneOk = (await leggiConfig(env, 'zone')) || ZONE_BASE;
   if (v.zona && zoneOk.indexOf(v.zona) === -1) fail('Zona non valida');

@@ -52,3 +52,19 @@ test('calendario .ics: ricorrenze annuali, eccezioni e occorrenze spostate', () 
   assert.deepEqual(t('Regola complessa'), ['2025-01-01/2025-01-01'], 'regole con BYDAY: solo la prima data');
   assert.ok(e.every((v) => v.ricorrente));
 });
+
+test('v0.6: l\'osservatore toglie gli atti fuori pubblicazione e non riassume nulla', async () => {
+  const sql = [];
+  const stmt = (q) => ({ bind: () => stmt(q), run: async () => { sql.push(q); return { meta: { changes: 2 } }; } });
+  const env = { DB: { prepare: stmt, batch: async () => {} } };
+  const html = '<table>' + riga(48854, 2050, 'AVVISO PUBBLICO', 'Avvisi', '03/11/2026', '06/11/2026') + '</table>';
+  const orig = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, text: async () => html });
+  try {
+    const { sincronizzaAlbo } = await import('../public/server/albo.js');
+    const r = await sincronizzaAlbo(env);
+    assert.equal(r.tolti, 2);
+    assert.ok(sql.some((q) => /DELETE FROM albo WHERE pub_a/.test(q)));
+    assert.ok(!sql.some((q) => /albo_breve/.test(q)));
+  } finally { globalThis.fetch = orig; }
+});

@@ -291,13 +291,16 @@
   /* ---------- notifiche ---------- */
   function tabNotifiche() {
     Promise.all([api('GET', 'notifiche'), api('GET', 'config')]).then(function (r) {
-      const n = r[0], zone = r[1].zone || [];
-      let h = '<p class="note" style="margin-bottom:.8rem">Le notifiche arrivano sul telefono di chi le ha attivate nell\'app (pagina «La tua zona e notifiche»). Usale poco: allerte, interruzioni, chiusure. Ogni invio finisce nel registro.</p>' +
+      const n = r[0], zone = r[1].zone || [], tipi = r[1].tipi_notifica || {}, el = r[1].elettorale_ora, pe = r[1].periodo_elettorale;
+      let h = '<p class="note" style="margin-bottom:.8rem">Le notifiche arrivano sul telefono di chi le ha attivate nell\'app (pagina «La tua zona e notifiche»). Solo servizio: cosa, dove, quando. Niente nomi, ruoli o temi politici. Ogni invio finisce nel registro.</p>' +
+        (el ? '<p class="callout"><strong>Periodo elettorale fino al ' + esc(pe.al) + '.</strong> Si inviano solo allerte, emergenze, acqua, luce, gas, strade e trasporti, in forma impersonale (L. 28/2000, art. 9).</p>' : '') +
         '<p><strong>' + n.iscritti + '</strong> telefoni iscritti' + (Object.keys(n.perZona).length ? ' · ' + Object.keys(n.perZona).map(function (z) { return esc(z) + ' ' + n.perZona[z]; }).join(' · ') : '') + '</p>' +
         '<form class="scheda" id="f-n"><label>Titolo<input name="titolo" required maxlength="80" placeholder="Acqua sospesa a Liparlati"></label>' +
         '<label>Testo<textarea name="testo" rows="2" maxlength="240" placeholder="Giovedì 5 dalle 9 alle 14 per lavori Ausino."></textarea></label>' +
+        '<label>Tipo<select name="tipo" required><option value="">Scegli…</option>' + Object.keys(tipi).map(function (k) { return '<option value="' + esc(k) + '">' + esc(tipi[k]) + '</option>'; }).join('') + '</select></label>' +
+        (el ? '<label class="check"><input type="checkbox" name="indispensabile" required> La comunicazione è impersonale e indispensabile</label>' : '') +
         '<div class="due"><label>A chi<select name="zona"><option value="">Tutti gli iscritti</option>' + zone.map(function (z) { return '<option>' + esc(z) + '</option>'; }).join('') + '</select></label>' +
-        '<label>Pagina da aprire<select name="url"><option value="#avvisi">Avvisi</option><option value="#home">Home</option><option value="#emergenze">Emergenze</option><option value="#muoversi">Muoversi</option><option value="#eventi">Eventi</option><option value="#consiglio">Consiglio comunale</option><option value="#albo">Albo</option></select></label></div>' +
+        '<label>Pagina da aprire<select name="url"><option value="#avvisi">Avvisi</option><option value="#home">Home</option><option value="#emergenze">Emergenze</option><option value="#muoversi">Muoversi</option><option value="#eventi">Eventi</option><option value="#albo">Albo</option></select></label></div>' +
         '<p class="piccolo">Con una zona scelta la ricevono gli iscritti di quella zona e chi non ha scelto zone.</p>' +
         '<div class="post-azioni"><button class="btn" type="submit">Invia</button></div><p id="n-msg" class="errore" role="alert"></p></form>';
       h += '<h2 class="titolo-sez">Ultimi invii</h2>' + (n.invii.length ? '<div class="elenco">' + n.invii.map(function (i) {
@@ -308,7 +311,7 @@
       $('f-n').onsubmit = function (e) {
         e.preventDefault();
         const fd = new FormData(this), btn = this.querySelector('button[type=submit]');
-        const body = { titolo: fd.get('titolo'), testo: fd.get('testo'), zona: fd.get('zona'), url: fd.get('url') };
+        const body = { titolo: fd.get('titolo'), testo: fd.get('testo'), zona: fd.get('zona'), url: fd.get('url'), tipo: fd.get('tipo'), indispensabile: fd.get('indispensabile') === 'on' };
         if (btn.dataset.conferma !== '1') { btn.dataset.conferma = '1'; btn.textContent = 'Conferma: invia ora'; return; }
         btn.disabled = true;
         api('POST', 'notifiche', body).then(function (r) { return inviaBlocchi(r.id, '', 0, btn); }).catch(function (err) { $('n-msg').textContent = err.message; btn.disabled = false; });
@@ -331,7 +334,7 @@
       dati.config = c;
       const cs = c.consiglio || {}, pr = cs.prossima || {}, ca = c.canali || {};
       $('tab').innerHTML = '<form class="scheda" id="f-cons"><h2 class="titolo-sez" style="margin-top:0">Prossimo Consiglio comunale</h2>' +
-        '<p class="piccolo">Compare nella pagina Consiglio e, nei 14 giorni prima, anche in home. Le convocazioni e le delibere arrivano da sole dall\'Albo pretorio.</p>' +
+        '<p class="piccolo">Compare nella pagina Consiglio e, nei 14 giorni prima, anche in home. Le convocazioni in pubblicazione arrivano da sole dall\'Albo pretorio.</p>' +
         '<div class="due"><label>Data<input type="date" name="data" value="' + esc(pr.data || '') + '"></label><label>Ora<input type="time" name="ora" value="' + esc(pr.ora || '') + '"></label>' +
         '<label>Luogo<input name="luogo" maxlength="120" value="' + esc(pr.luogo || 'Sala consiliare «Andrea Milano»') + '"></label></div>' +
         '<label>Ordine del giorno (un punto per riga)<textarea name="odg" rows="5" maxlength="1500">' + esc(pr.odg || '') + '</textarea></label>' +
@@ -345,6 +348,10 @@
         '<form class="scheda" id="f-cal"><h2 class="titolo-sez" style="margin-top:0">Calendari pubblici (feste ed eventi)</h2><p class="piccolo">Un calendario per riga: <code>Nome | link .ics</code>. Funziona con qualsiasi calendario pubblico (Google Calendar: Impostazioni del calendario › «Indirizzo pubblico in formato iCal»). Per cambiarlo basta sostituire il link. Le date entrano negli Eventi e sostituiscono quelle stimate.</p>' +
         '<label>Calendari<textarea name="cal" rows="4" placeholder="Feste positanesi | https://calendar.google.com/calendar/ical/…/public/basic.ics">' + esc((c.calendari || []).map(function (x) { return x.nome + ' | ' + x.url; }).join('\n')) + '</textarea></label>' +
         '<div class="post-azioni"><button class="btn" type="submit">Salva</button></div><p id="cal-msg" class="errore" role="alert"></p></form>' +
+        '<form class="scheda" id="f-elez"><h2 class="titolo-sez" style="margin-top:0">Periodo elettorale</h2><p class="piccolo">Dalla convocazione dei comizi alla chiusura delle urne (L. 28/2000, art. 9). In questi giorni le notifiche si limitano ad allerte, emergenze, acqua, luce, gas, strade e trasporti, con conferma di chi invia. Lascia vuoto se non c\'è un periodo in corso o in arrivo.</p>' +
+        '<div class="due"><label>Dal<input type="date" name="dal" value="' + esc((c.periodo_elettorale || {}).dal || '') + '"></label><label>Al<input type="date" name="al" value="' + esc((c.periodo_elettorale || {}).al || '') + '"></label></div>' +
+        '<label>Nota (es. «Comunali 2027»)<input name="nota" maxlength="120" value="' + esc((c.periodo_elettorale || {}).nota || '') + '"></label>' +
+        '<div class="post-azioni"><button class="btn" type="submit">Salva</button></div><p id="elez-msg" class="errore" role="alert"></p></form>' +
         '<form class="scheda" id="f-zone"><h2 class="titolo-sez" style="margin-top:0">Zone del paese</h2><p class="piccolo">Usate per gli avvisi e per le notifiche per zona. Una per riga. Cambiare un nome stacca gli iscritti da quella zona.</p>' +
         '<label>Zone<textarea name="zone" rows="8">' + esc((c.zone || []).join('\n')) + '</textarea></label><div class="post-azioni"><button class="btn" type="submit">Salva</button></div><p id="z-msg" class="errore" role="alert"></p></form>';
       const salvaCons = function (senzaSeduta) {
@@ -353,6 +360,10 @@
           diretta_url: fd.get('diretta_url'), nota: fd.get('nota') }).then(function () { toast('Salvato'); tabComune(); }).catch(function (err) { $('cons-msg').textContent = err.message; });
       };
       $('f-cons').onsubmit = function (e) { e.preventDefault(); salvaCons(false); };
+      $('f-elez').onsubmit = function (e) {
+        e.preventDefault(); const fd = new FormData(this);
+        api('PUT', 'config/periodo_elettorale', { dal: fd.get('dal'), al: fd.get('al'), nota: fd.get('nota') }).then(function () { toast('Salvato'); }).catch(function (err) { $('elez-msg').textContent = err.message; });
+      };
       $('togli-seduta').onclick = function () { salvaCons(true); };
       $('f-can').onsubmit = function (e) {
         e.preventDefault(); const fd = new FormData(this);
@@ -382,7 +393,7 @@
       let h = '<p class="note" style="margin-bottom:.8rem">Contatori anonimi degli ultimi 30 giorni: quante volte è stata aperta ogni pagina. Nessun cookie, nessun indirizzo IP, nessun identificativo.</p>';
       h += '<div class="due"><div class="scheda"><strong>' + tot + '</strong> pagine aperte<br><span class="piccolo">' + s.lingue.map(function (l) { return (l.lingua === 'en' ? 'inglese ' : 'italiano ') + l.n; }).join(' · ') + '</span></div>' +
         '<div class="scheda"><strong>' + s.iscritti + '</strong> iscritti alle notifiche</div>' +
-        '<div class="scheda">Albo pretorio: ' + (s.albo.letto ? 'letto ' + esc(new Date(s.albo.letto).toLocaleString('it-IT', { timeZone: 'Europe/Rome' })) + ' · ' + s.albo.righe + ' righe, ' + s.albo.conservati + ' atti utili' : 'mai letto') + ' · archivio: ' + s.albo.archivio + ' atti' +
+        '<div class="scheda">Albo pretorio: ' + (s.albo.letto ? 'letto ' + esc(new Date(s.albo.letto).toLocaleString('it-IT', { timeZone: 'Europe/Rome' })) + ' · ' + s.albo.righe + ' righe, ' + s.albo.conservati + ' atti utili' : 'mai letto') + ' · in app: ' + s.albo.archivio + ' atti' +
         '<br>Calendari: ' + (s.calendari ? s.calendari.esiti.map(function (c) { return esc(c.nome) + (c.ok ? ' ' + c.eventi + ' eventi' : ' <b>errore</b> ' + esc(c.errore)); }).join(' · ') || 'nessun link' : 'mai letti') +
         '<br><button class="btn secondario" id="sa-ora" style="margin-top:.4rem">Aggiorna ora</button></div>' +
         '<div class="scheda">Intelligenza artificiale: ' + (s.ai ? 'disponibile' : 'non disponibile') + '</div></div>';
@@ -394,7 +405,7 @@
       $('tab').innerHTML = h;
       $('sa-ora').onclick = function () {
         const b = this; b.disabled = true; b.textContent = 'Aggiorno…';
-        api('POST', 'fonti/aggiorna', {}).then(function (r) { toast(r.albo.errore ? 'Albo: ' + r.albo.errore : 'Albo: ' + r.albo.conservati + ' atti, ' + r.albo.spiegati + ' spiegazioni nuove'); tabStato(); }).catch(function (err) { toast(err.message); b.disabled = false; b.textContent = 'Aggiorna ora'; });
+        api('POST', 'fonti/aggiorna', {}).then(function (r) { toast(r.albo.errore ? 'Albo: ' + r.albo.errore : 'Albo: ' + r.albo.conservati + ' atti in pubblicazione, ' + r.albo.tolti + ' tolti perché scaduti'); tabStato(); }).catch(function (err) { toast(err.message); b.disabled = false; b.textContent = 'Aggiorna ora'; });
       };
     }).catch(errore);
   }

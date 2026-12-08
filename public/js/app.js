@@ -823,7 +823,7 @@
     else if (['albo', 'consiglio', 'mappa', 'zona'].indexOf(page) !== -1) p = window.PA_COMUNE ? window.PA_COMUNE.render(page, API, r.item) : Promise.resolve('');
     else p = renderSection(section(page));
     return p.then(function (html) {
-      view.innerHTML = html;
+      view.innerHTML = html + '<p class="fede">' + esc(t('footer.fede')) + '</p>';
       document.title = (page === 'home' ? 'Positano.app · ' + t('app.tagline') : t('sec.' + page) + ' · Positano.app');
       if (page === 'rifiuti') fillGlossario();
       if (page === 'post' && window.PA_POST) window.PA_POST.init(API, r.item);

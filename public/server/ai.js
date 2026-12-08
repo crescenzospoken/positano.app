@@ -1,6 +1,6 @@
 /* Positano.app · intelligenza artificiale con Workers AI di Cloudflare (nessuna chiave esterna, nessun dato personale).
-   Usata solo per: bozza di avviso da un post del Comune (la redazione approva sempre), traduzione in inglese,
-   spiegazione breve degli atti dell'Albo. Ogni testo generato è segnalato come automatico (AI Act, art. 50).
+   Usata solo per: bozza di avviso da un testo del Comune (la redazione approva sempre) e traduzione in inglese,
+   segnalata come automatica (AI Act, art. 50). Mai per riscrivere o riassumere atti: fa fede solo l'Albo del Comune.
    Se il servizio non risponde, le funzioni restituiscono null e l'app continua senza. */
 
 const MODELLO = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
@@ -36,13 +36,6 @@ export async function traduci(env, campi) {
     'Traduci dall\'italiano all\'inglese testi di servizio di un Comune, per residenti e visitatori. Inglese semplice e cortese, nessuna aggiunta, ' +
     'mantieni nomi di luoghi, numeri, orari e date. Rispondi solo con il JSON richiesto.',
     JSON.stringify(Object.fromEntries(chiavi.map(function (k) { return [k, campi[k]]; }))), S(props));
-}
-
-export async function spiegaAtto(env, oggetto, categoria) {
-  return chiedi(env,
-    'Riscrivi in linguaggio semplice l\'oggetto di un atto dell\'Albo pretorio del Comune di Positano. Massimo 200 caratteri per lingua. ' +
-    'Di\' cosa decide o comunica, senza inventare nulla che non sia nell\'oggetto; niente nomi di persone. «it» in italiano, «en» in inglese.',
-    'Categoria: ' + categoria + '\nOggetto: ' + oggetto, S({ it: STR, en: STR }), 300);
 }
 
 export const CATEGORIE = ['emergenze', 'viabilita', 'cultura', 'sanita', 'sport', 'ambiente', 'turismo', 'scuole', 'lavori', 'sociale', 'oggi', 'comunicati', 'istituzionale', 'protezione-civile'];
