@@ -536,7 +536,7 @@
       if (m.date && m.date.some(function (p) { return O.inPeriod(p, iso); })) return { modo: m, perche: 'data' };
       if (m.periodo && O.inPeriod(m.periodo, iso)) return { modo: m, perche: 'data' };
     }
-    return { modo: byId('ordinaria') || { id: 'ordinaria', blocchi: ['sos', 'avvisi', 'sezioni'] }, perche: 'data' };
+    return { modo: byId('ordinaria') || { id: 'ordinaria', blocchi: ['avvisi', 'sos', 'sezioni'] }, perche: 'data' };
   }
 
   function bloccoAllerta(allerta, iso, grande) {
@@ -556,7 +556,7 @@
     const iso = ctx.iso;
     switch (id) {
       case 'sos':
-        return '<a class="sos" href="tel:112">' + icon('phone') + '<span><strong>' + esc(t('home.sos')) + '</strong><small>' + esc(t('home.sos.sub')) + '</small></span></a>';
+        return '<a class="sos' + (ctx.modo.id === 'allerta' ? ' forte' : '') + '" href="tel:112">' + icon('phone') + '<span><strong>' + esc(t('home.sos')) + '</strong><small>' + esc(t('home.sos.sub')) + '</small></span></a>';
       case 'allerta':
         return bloccoAllerta(ctx.allerta, iso, ctx.modo.id === 'allerta');
       case 'avvisi': {

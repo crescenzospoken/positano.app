@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-05",
+  "aggiornato": "2026-12-08",
   "nota": {
     "it": "La home cambia da sola secondo il periodo dell'anno, le feste e le allerte. Dal pannello si può anche fissare una modalità a mano e aggiungere un messaggio in cima.",
     "en": "The home page changes by itself with the season, festivals and alerts. From the panel a mode can also be set by hand, with a message on top."
@@ -79,7 +79,6 @@
         "en": "From the Christmas lights to Epiphany: events, openings, holiday timetables."
       },
       "blocchi": [
-        "sos",
         "allerta",
         "avvisi",
         "zona",
@@ -89,6 +88,7 @@
         "rifiuti",
         "consiglio",
         "servizi",
+        "sos",
         "whatsapp",
         "sezioni"
       ]
@@ -109,7 +109,6 @@
         "en": "High season: sea, ferries, beach rules, events."
       },
       "blocchi": [
-        "sos",
         "allerta",
         "avvisi",
         "zona",
@@ -118,6 +117,7 @@
         "regole",
         "eventi",
         "rifiuti",
+        "sos",
         "whatsapp",
         "sezioni"
       ]
@@ -138,7 +138,6 @@
         "en": "Low season: who is open, winter timetables, Town Hall services."
       },
       "blocchi": [
-        "sos",
         "allerta",
         "avvisi",
         "zona",
@@ -149,6 +148,7 @@
         "eventi",
         "consiglio",
         "servizi",
+        "sos",
         "whatsapp",
         "sezioni"
       ]
@@ -165,7 +165,6 @@
         "en": "The rest of the year: notices, waste, departures, events, services."
       },
       "blocchi": [
-        "sos",
         "allerta",
         "avvisi",
         "zona",
@@ -175,6 +174,7 @@
         "eventi",
         "consiglio",
         "servizi",
+        "sos",
         "whatsapp",
         "sezioni"
       ]
