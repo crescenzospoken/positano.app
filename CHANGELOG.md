@@ -3,6 +3,12 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.8.0] · 2026-12-08
+
+### Aggiunto
+- **Instagram del Comune in redazione** (in prova): ogni 2 ore il Worker legge i post pubblici di `@comunepositanoofficial` con l'API ufficiale di Meta, e Workers AI (Llama 4 Scout) trascrive il testo nelle slide. In `/admin › Proposte` ogni post può diventare un avviso o, per i calendari dei locali, l'elenco di «Aperti d'inverno»: le righe sono preparate in automatico e la redazione le controlla prima di importarle. Lettore di prova: account business di CREO, da sostituire prima della pubblicazione (`docs/legale.md` § 13).
+- **Importa un elenco** può sostituire l'elenco attuale in un solo passaggio: se una riga non va, non cambia nulla, e i locali tolti restano nel registro.
+
 ## [0.7.1] · 2026-12-08
 
 ### Corretto

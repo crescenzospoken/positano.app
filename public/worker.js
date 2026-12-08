@@ -9,7 +9,8 @@
 import { nuoveChiaviVapid, invia as inviaPush, endpointValido } from './server/push.js';
 import { rispondi as chiediRispondi, FILE_SEZIONI } from './server/chiedi.js';
 import { TIPI as TIPI_NOTIFICA, controllaNotifica, inPeriodoElettorale } from './server/notifiche.js';
-import { disponibile as aiDisponibile, traduci, bozzaAvviso } from './server/ai.js';
+import { disponibile as aiDisponibile, traduci, bozzaAvviso, righeAperture } from './server/ai.js';
+import { sincronizzaInstagram, trascriviPost, disponibile as igDisponibile, titolo as titoloPost, account as igAccount } from './server/instagram.js';
 import { sincronizzaAlbo, ALBO_URL } from './server/albo.js';
 import { sincronizzaCalendari } from './server/calendari.js';
 
@@ -39,6 +40,7 @@ export default {
     ctx.waitUntil((async function () {
       try { console.log('albo', JSON.stringify(await sincronizzaAlbo(env))); } catch (e) { console.error('albo', e && e.message); }
       try { console.log('calendari', JSON.stringify(await sincronizzaCalendari(env))); } catch (e) { console.error('calendari', e && e.message); }
+      try { console.log('instagram', JSON.stringify(await sincronizzaInstagram(env))); } catch (e) { console.error('instagram', e && e.message); }
       try {
         await env.DB.prepare("DELETE FROM visite WHERE giorno < date('now', '-400 day')").run();
         await env.DB.prepare('DELETE FROM errori WHERE firma NOT IN (SELECT firma FROM errori ORDER BY ultimo DESC LIMIT 300)').run();
@@ -135,6 +137,18 @@ async function api(req, env, url) {
   if (r && m === 'PUT') return salvaConfig(req, env, utente, r[1]);
 
   if (p === '/api/proposte' && m === 'GET') return proposte(env, url);
+  if (p === '/api/social/leggi' && m === 'POST') {
+    const esito = await sincronizzaInstagram(env, 100);
+    await registra(env, utente, 'leggi', 'Instagram del Comune', null, null);
+    return json(esito);
+  }
+  r = p.match(/^\/api\/proposte\/(ig-\d{1,40})\/(aperture|trascrivi)$/);
+  if (r && m === 'POST' && r[2] === 'aperture') return proposteAperture(env, r[1]);
+  if (r && m === 'POST') {
+    const t = await trascriviPost(env, r[1].slice(3));
+    if (!t) fail('Non riesco a leggere le foto ora (AI non disponibile o foto scadute: premi «Leggi ora» e riprova)', 503);
+    return json({ ok: true });
+  }
   r = p.match(/^\/api\/proposte\/([a-z0-9-]{1,80})\/(prepara|ignora|ripristina)$/);
   if (r && m === 'POST') return proposta(req, env, utente, r[1], r[2]);
   if (p === '/api/traduci' && m === 'POST') {
@@ -356,11 +370,15 @@ async function importaLocali(req, env, u) {
   });
   if (errori.length) return json({ ok: false, errori: errori }, 400);
   const adesso = ora();
+  // Tutto in una transazione: con «sostituisci» l'elenco vecchio sparisce solo se il nuovo entra intero.
+  const prima = b.sostituisci === true ? await env.DB.prepare('SELECT * FROM locali').all() : null;
+  const passi = prima ? [env.DB.prepare('DELETE FROM locali')] : [];
   for (const v of nuovi) {
-    const per = JSON.stringify(pulisciPeriodi(v.periodi));
-    await env.DB.prepare('INSERT INTO locali (nome, categoria, zona, nota, periodi, visibile, creato, aggiornato, aggiornato_da) VALUES (?,?,?,?,?,1,?,?,?)')
-      .bind(testo(v.nome, 80), v.categoria, testo(v.zona, 60), testo(v.nota, 300), per, adesso, adesso, u.email).run();
+    passi.push(env.DB.prepare('INSERT INTO locali (nome, categoria, zona, nota, periodi, visibile, creato, aggiornato, aggiornato_da) VALUES (?,?,?,?,?,1,?,?,?)')
+      .bind(testo(v.nome, 80), v.categoria, testo(v.zona, 60), testo(v.nota, 300), JSON.stringify(pulisciPeriodi(v.periodi)), adesso, adesso, u.email));
   }
+  if (passi.length) await env.DB.batch(passi);
+  if (prima) await registra(env, u, 'sostituisci', prima.results.length + ' locali sostituiti', prima.results, null);
   await registra(env, u, 'importa', nuovi.length + ' locali', null, null);
   return json({ ok: true, importati: nuovi.length });
 }
@@ -557,11 +575,29 @@ async function proposte(env, url) {
   const d = r.ok ? await r.json() : { avvisi: [] };
   const gestite = {};
   (await env.DB.prepare('SELECT * FROM proposte').all()).results.forEach(function (x) { gestite[x.ig_id] = x; });
+  let social = [];
+  try { social = (await env.DB.prepare('SELECT * FROM social ORDER BY quando DESC LIMIT 40').all()).results; } catch (e) { social = []; }
   return json({ ai: aiDisponibile(env), zone: (await leggiConfig(env, 'zone')) || ZONE_BASE, aggiornato: d.aggiornato || null,
+    instagram: igDisponibile(env) ? '@' + igAccount(env) : null,
     post: (d.avvisi || []).map(function (a) {
       const id = idProposta(a.link);
-      return { id: id, titolo: (a.titolo && a.titolo.it) || '', quando: a.data, link: a.link, categoria: a.categoria, gestita: gestite[id] || null };
-    }) });
+      return { id: id, fonte: 'sito', titolo: (a.titolo && a.titolo.it) || '', quando: a.data, link: a.link, categoria: a.categoria, gestita: gestite[id] || null };
+    }).concat(social.map(function (x) {
+      const id = 'ig-' + x.id;
+      return { id: id, fonte: 'instagram', titolo: titoloPost(x.testo), quando: String(x.quando).slice(0, 10), link: x.link, n_foto: parse(x.foto, []).length,
+        testo: x.testo + (x.trascritto ? '\n\nTesto nelle immagini (trascritto in automatico):\n' + x.trascritto : ''), trascritto: !!x.trascritto, gestita: gestite[id] || null };
+    })) });
+}
+
+/* Da un post Instagram del Comune alle righe di «Importa un elenco» delle aperture invernali. */
+async function proposteAperture(env, id) {
+  const x = await env.DB.prepare('SELECT testo, trascritto FROM social WHERE id = ?').bind(id.slice(3)).first();
+  if (!x) fail('Post non trovato', 404);
+  if (!x.trascritto) fail('Il testo delle immagini non è ancora stato letto: riprova tra poco');
+  const zone = ((await leggiConfig(env, 'stagione')) || {}).zone || [];
+  const righe = await righeAperture(env, x.testo + '\n\n' + x.trascritto, CATEGORIE_LOCALI, zone);
+  if (!righe) fail('AI non disponibile ora: copia le righe a mano dalla trascrizione', 503);
+  return json({ righe: righe });
 }
 
 /* Testo principale di una pagina del sito del Comune, per dare all'AI più del solo titolo. */
