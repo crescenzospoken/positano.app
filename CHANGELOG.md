@@ -7,6 +7,7 @@ Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versionin
 
 ### Aggiornato
 - **Travelmar, orario annuale dal 16 novembre 2026** (PDF ufficiale): da Positano 12:10, 13:30, 15:30 via Amalfi, Maiori e Cetara fino a Salerno; arrivi 11:10, 12:30, 15:25. Prima l'app mostrava ancora l'orario del 1° ottobre.
+- **Farmacia Rizzo, orari fino a settembre 2027 e turno di notte** (Farmacia Irace di Praiano dal 1° al 15, Rizzo dal 16 a fine mese), dal post del Comune del 29/11.
 - **SITA, chiusura della SS163 a Tordigliano con allerta meteo** (ordinanza Anas n. 984 del 19/11/2026, avviso SITA): niente bus Positano-Sorrento in quei giorni, e corse feriali Positano (Chiesa Nuova)-Amalfi.
 
 ### Corretto

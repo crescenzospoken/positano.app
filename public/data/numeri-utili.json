@@ -231,12 +231,12 @@
         {
           "id": "farmacia",
           "nome": {
-            "it": "Farmacia (l'unica di Positano)",
-            "en": "Pharmacy (the only one in Positano)"
+            "it": "Farmacia Rizzo (l'unica di Positano)",
+            "en": "Farmacia Rizzo (the only pharmacy in Positano)"
           },
           "nota": {
-            "it": "Il turno di notte è affisso sulla porta. In via della Tartana e in viale Pasitea 210 ci sono parafarmacie: farmaci da banco, non ricette.",
-            "en": "The night rota is posted on the door. In Via della Tartana and Viale Pasitea 210 there are parapharmacies: over-the-counter medicines only, no prescriptions."
+            "it": "In via della Tartana e in viale Pasitea 210 ci sono parafarmacie: farmaci da banco, non ricette.",
+            "en": "In Via della Tartana and Viale Pasitea 210 there are parapharmacies: over-the-counter medicines only, no prescriptions."
           },
           "indirizzo": "Viale Pasitea 22",
           "tel": [
@@ -246,16 +246,34 @@
           ],
           "cerca": "farmacia medicine turno parafarmacia",
           "fonte": {
-            "nome": "Scheda Google Maps e sito della farmacia",
-            "url": "http://www.positanofarmacia.it/",
-            "consultata": "2026-10-08"
+            "nome": "Comune di Positano, post Instagram del 29/11/2026",
+            "url": "https://www.instagram.com/p/DgVPD_NOwMk/",
+            "consultata": "2026-12-08"
           },
           "verificato": true,
           "orari": {
             "it": "Lunedì-sabato 8:30-20:30, domenica 9:00-20:30",
             "en": "Monday-Saturday 8:30am-8:30pm, Sunday 9am-8:30pm"
           },
-          "web": "http://www.positanofarmacia.it/"
+          "web": "http://www.positanofarmacia.it/",
+          "punti": [
+            {
+              "it": "Fino al 31 dicembre: lunedì-sabato 8:30-19:15, domenica 9-13.",
+              "en": "Until 31 December: Monday-Saturday 8:30-19:15, Sunday 9-13."
+            },
+            {
+              "it": "Dal 1° gennaio al 31 marzo: lunedì-sabato 8:30-19:15, domenica 9-19:15.",
+              "en": "1 January to 31 March: Monday-Saturday 8:30-19:15, Sunday 9-19:15."
+            },
+            {
+              "it": "Dal 1° aprile al 30 settembre: tutti i giorni 8:30-21.",
+              "en": "1 April to 30 September: every day 8:30-21."
+            },
+            {
+              "it": "Di notte, a chiamata: Farmacia Irace di Praiano dal 1° al 15 del mese, Farmacia Rizzo dal 16 a fine mese.",
+              "en": "At night, on call: Farmacia Irace in Praiano from the 1st to the 15th, Farmacia Rizzo from the 16th to the end of the month."
+            }
+          ]
         },
         {
           "id": "croce-rossa",
