@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-10T10:23:13.010Z",
+ "aggiornato": "2026-12-11T05:51:48.461Z",
  "avvisi": [
   {
    "id": "cavviso-buoni-mensa-scolastica",
@@ -51,19 +51,6 @@
    "fonte": {
     "nome": "Sito del Comune di Positano",
     "url": "https://comune.positano.sa.it/novita/avvisi/aggiornamento-dellalbo-delle-persone-idonee-allufficio-di-scrutatore-di-seggio"
-   }
-  },
-  {
-   "id": "cavviso-pubblico-raccolta-di-candidature-designazione-del-com",
-   "titolo": {
-    "it": "Avviso pubblico raccolta di candidature designazione del componente del consiglio di amministrazione del consorzio di gestione riserva naturale marina punta campanella"
-   },
-   "categoria": "istituzionale",
-   "data": "2026-10-26",
-   "link": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-raccolta-di-candidature-designazione-del-componente-del-consiglio-di",
-   "fonte": {
-    "nome": "Sito del Comune di Positano",
-    "url": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-raccolta-di-candidature-designazione-del-componente-del-consiglio-di"
    }
   }
  ]
