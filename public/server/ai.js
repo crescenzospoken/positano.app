@@ -85,7 +85,7 @@ export async function schedaPost(env, post, oggiIso, zone) {
     'CAMPO «tipo», scegli così: ' +
     '«avviso» = il post dice che qualcosa NON funziona, è chiuso, sospeso, modificato o va fatto entro una scadenza: acqua o luce sospese, strada chiusa, orari bus cambiati, allerta meteo, ordinanza, bando o domanda con scadenza, uffici chiusi. ' +
     '«evento» = il post annuncia uno o più appuntamenti con data a cui si può partecipare: concerto, festa, laboratorio, presentazione, cinema, mercatini, escursione, cerimonia. ' +
-    '«info» = solo se non è né avviso né evento: racconto di cose già avvenute, auguri, ringraziamenti, foto. ' +
+    '«info» = tutto il resto, e SEMPRE quando il post racconta qualcosa di già avvenuto (ieri, si è svolto, è stato inaugurato, si sono accese) o fa auguri, ringraziamenti, foto. Un avviso riguarda solo oggi o il futuro. ' +
     'Esempi: «Sospensione dell\'erogazione idrica lunedì 21» → avviso. «Chiusura della SS163 a Tordigliano» → avviso. «Prossimi appuntamenti dal 20 al 25 dicembre» → evento. «Ieri abbiamo inaugurato la sede» → info. ' +
     'CAMPO «eventi»: se il tipo è «evento», un elemento per OGNI appuntamento elencato nel post (anche dieci o più), ciascuno con titolo breve, data AAAA-MM-GG, «fine» solo se dura più giorni, ora di inizio tipo 18:30, luogo, e una «nota» di una frase (chi, cosa, prenotazioni). ' +
     'Per ricavare l\'anno usa la data del post. Se il tipo non è «evento», «eventi» è un elenco vuoto. ' +
