@@ -582,7 +582,8 @@
         }).join('') + '</div>';
       }
       case 'eventi': {
-        const evs = upcomingEvents(ctx.eventi).filter(function (e) { return !e._stimata; }).slice(0, 3);
+        const entro = O.addDays(iso, 21);   // in home solo ciò che arriva nelle prossime 3 settimane
+        const evs = upcomingEvents(ctx.eventi).filter(function (e) { return !e._stimata && e._da <= entro; }).slice(0, 3);
         if (!evs.length) return '';
         return '<h2 class="titolo-sez">' + esc(t('home.events')) + '</h2>' + evs.map(eventRow).join('') + '<p><a class="more" href="#eventi">' + esc(t('home.events.all')) + ' ' + icon('chevron') + '</a></p>';
       }

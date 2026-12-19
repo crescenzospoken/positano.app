@@ -1,6 +1,6 @@
 # Positano.app
 
-**La guida civica di Positano** — un bene comune digitale, open source, per chi a Positano vive e per chi la visita.
+**Tutto quello che serve a Positano** — un bene comune digitale, open source, per chi a Positano vive e per chi la visita.
 
 🌐 **App online:** [positanoapp.cre.cy](https://positanoapp.cre.cy)
 

@@ -466,8 +466,8 @@
             }
           },
           "nota": {
-            "it": "Più compagnie (Positano Jet, NLG, Alicost): orari e fine stagione cambiano ogni anno, controlla sul sito della compagnia prima di partire.",
-            "en": "Several companies (Positano Jet, NLG, Alicost): timetables and end of season change every year, check the company website before you go."
+            "it": "Più compagnie: Positano Jet, NLG (Sorrento, Napoli, Amalfi), Grassi Junior (Salerno, Amalfi, Capri, Cetara, Maiori, Minori), Alicost. Orari e fine stagione cambiano ogni anno: controlla sul sito della compagnia prima di partire. Grassi: bagaglio 3 €, bici o animale 5 €.",
+            "en": "Several companies: Positano Jet, NLG (Sorrento, Naples, Amalfi), Grassi Junior (Salerno, Amalfi, Capri, Cetara, Maiori, Minori), Alicost. Timetables and end of season change every year: check the company website before you go. Grassi: luggage €3, bike or pet €5."
           },
           "tel": [
             {
@@ -476,12 +476,26 @@
                 "it": "Positano Jet",
                 "en": "Positano Jet"
               }
+            },
+            {
+              "n": "329 4698693",
+              "label": {
+                "it": "Grassi Junior",
+                "en": "Grassi Junior"
+              }
+            },
+            {
+              "n": "081 8071812",
+              "label": {
+                "it": "NLG Sorrento",
+                "en": "NLG Sorrento"
+              }
             }
           ],
-          "cerca": "capri napoli sorrento ischia aliscafo jet nlg alicost",
+          "cerca": "capri napoli sorrento ischia aliscafo jet nlg alicost grassi salerno cetara maiori minori",
           "fonte": {
-            "nome": "Siti delle compagnie",
-            "consultata": "2026-10-08"
+            "nome": "Siti delle compagnie; Infopoint del Comune",
+            "consultata": "2026-12-19"
           },
           "verificato": false
         }

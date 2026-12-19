@@ -3,6 +3,13 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.8.1] · 2026-12-19
+
+### Aggiornato
+- **Home: «Prossimi appuntamenti» solo se c'è qualcosa nelle prossime 3 settimane.** Prima mostrava anche una festa di giugno.
+- **Nuovo sottotitolo**: «Tutto quello che serve a Positano» (al posto di «La guida civica di Positano»).
+- **Contenuti dell'Infopoint del Comune** (il PDF dell'Ufficio del Turismo), così l'app lo sostituisce: Sagra della Zeppola (28-29 dicembre), Positano Mare, Sole e Cultura, Positano in Mostra; Soccorso Alpino (331 4597777); Grassi Junior e NLG Sorrento tra i traghetti; infoline del MAR (331 2085821). Orari di traghetti e bus, numeri utili, Sentiero degli Dei e altre feste c'erano già, e più aggiornati del PDF (che riporta gli orari estivi 2026).
+
 ## [0.8.0] · 2026-12-08
 
 ### Aggiunto

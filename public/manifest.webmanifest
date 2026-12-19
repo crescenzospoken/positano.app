@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Positano.app · la guida civica di Positano",
+  "name": "Positano.app · tutto quello che serve a Positano",
   "short_name": "Positano",
-  "description": "Avvisi, servizi del Comune, numeri utili, bus e traghetti, rifiuti, aperture invernali, eventi. Guida civica open source, senza pubblicità e senza tracciamento.",
+  "description": "Avvisi, servizi del Comune, numeri utili, bus e traghetti, rifiuti, aperture invernali, eventi. Open source, senza pubblicità e senza tracciamento.",
   "lang": "it",
   "dir": "ltr",
   "start_url": "./",
