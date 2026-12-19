@@ -1,82 +1,10 @@
 {
-  "aggiornato": "2026-10-08",
+  "aggiornato": "2026-12-19",
   "intro": {
     "it": "Feste, ricorrenze e appuntamenti pubblici. Le feste che tornano ogni anno mostrano la data dell'ultima edizione finché non arriva il programma nuovo.",
     "en": "Festivals, traditions and public events. Annual feasts show last year's date until the new programme is out."
   },
   "eventi": [
-    {
-      "id": "manovra-per-la-vita",
-      "titolo": {
-        "it": "Una manovra per la vita: corso di primo soccorso pediatrico",
-        "en": "A manoeuvre for life: paediatric first-aid course"
-      },
-      "data": "2026-10-10",
-      "orario": {
-        "it": "14:00-17:00",
-        "en": "2-5pm"
-      },
-      "luogo": {
-        "it": "Piazza Flavio Gioia",
-        "en": "Piazza Flavio Gioia"
-      },
-      "nota": {
-        "it": "Corso gratuito sulle manovre salvavita per neonati e bambini, con Croce Rossa e SIMEUP.",
-        "en": "Free course on life-saving manoeuvres for infants and children, with the Red Cross and SIMEUP."
-      },
-      "coord": [
-        40.6283,
-        14.48702
-      ],
-      "fonte": {
-        "nome": "Positanonews, 7/10/2026",
-        "url": "https://www.positanonews.it/2026/10/positano-una-manovra-per-la-vita-in-piazza-flavio-gioia-il-corso-sulle-tecniche-salvavita-pediatriche/3859766"
-      },
-      "verificato": true
-    },
-    {
-      "id": "santa-caterina",
-      "titolo": {
-        "it": "Festa di Santa Caterina d'Alessandria",
-        "en": "Feast of St Catherine of Alexandria"
-      },
-      "data": "2026-11-25",
-      "luogo": {
-        "it": "Chiesa Nuova",
-        "en": "Chiesa Nuova"
-      },
-      "ricorrente": "annuale",
-      "fonte": {
-        "nome": "Calendario feste del Comune e delle parrocchie"
-      },
-      "verificato": true
-    },
-    {
-      "id": "luci-natale",
-      "titolo": {
-        "it": "Si accendono le luci del Natale",
-        "en": "Christmas lights switch-on"
-      },
-      "data": "2025-12-07",
-      "luogo": {
-        "it": "Piazza dei Mulini e Spiaggia Grande",
-        "en": "Piazza dei Mulini and Spiaggia Grande"
-      },
-      "nota": {
-        "it": "Accensione dell'albero, mercatini, banda e fuochi sulla spiaggia. Programma 2026 non ancora pubblicato.",
-        "en": "Tree lighting, Christmas market, band and fireworks on the beach. 2026 programme not yet published."
-      },
-      "ricorrente": "annuale",
-      "coord": [
-        40.62988,
-        14.48614
-      ],
-      "fonte": {
-        "nome": "Comune di Positano, edizione 2025",
-        "url": "https://comune.positano.sa.it/vivere-il-comune/eventi/manifestazione-artistica/si-accendono-le-luci-del-natale"
-      },
-      "verificato": false
-    },
     {
       "id": "festa-primavera",
       "titolo": {
@@ -91,6 +19,29 @@
       "ricorrente": "annuale",
       "fonte": {
         "nome": "Calendario feste del Comune e delle parrocchie"
+      },
+      "verificato": false
+    },
+    {
+      "id": "positano-in-mostra",
+      "titolo": {
+        "it": "Positano in Mostra",
+        "en": "Positano in Mostra"
+      },
+      "data": "2026-05-01",
+      "fine": "2026-11-30",
+      "luogo": {
+        "it": "Positano",
+        "en": "Positano"
+      },
+      "nota": {
+        "it": "Rassegna artistica, da maggio a novembre.",
+        "en": "Art exhibitions, from May to November."
+      },
+      "ricorrente": "annuale",
+      "fonte": {
+        "nome": "Infopoint del Comune di Positano (Ufficio del Turismo)",
+        "consultata": "2026-12-19"
       },
       "verificato": false
     },
@@ -136,6 +87,29 @@
         "nome": "Calendario feste del Comune e delle parrocchie"
       },
       "verificato": true
+    },
+    {
+      "id": "mare-sole-cultura",
+      "titolo": {
+        "it": "Positano Mare, Sole e Cultura",
+        "en": "Positano Sea, Sun and Culture"
+      },
+      "data": "2026-06-18",
+      "fine": "2026-07-10",
+      "luogo": {
+        "it": "Positano",
+        "en": "Positano"
+      },
+      "nota": {
+        "it": "Rassegna letteraria.",
+        "en": "Literary festival."
+      },
+      "ricorrente": "annuale",
+      "fonte": {
+        "nome": "Infopoint del Comune di Positano (Ufficio del Turismo)",
+        "consultata": "2026-12-19"
+      },
+      "verificato": false
     },
     {
       "id": "san-pietro-laurito",
@@ -378,6 +352,106 @@
       ],
       "fonte": {
         "nome": "Calendario feste del Comune e delle parrocchie"
+      },
+      "verificato": true
+    },
+    {
+      "id": "manovra-per-la-vita",
+      "titolo": {
+        "it": "Una manovra per la vita: corso di primo soccorso pediatrico",
+        "en": "A manoeuvre for life: paediatric first-aid course"
+      },
+      "data": "2026-10-10",
+      "orario": {
+        "it": "14:00-17:00",
+        "en": "2-5pm"
+      },
+      "luogo": {
+        "it": "Piazza Flavio Gioia",
+        "en": "Piazza Flavio Gioia"
+      },
+      "nota": {
+        "it": "Corso gratuito sulle manovre salvavita per neonati e bambini, con Croce Rossa e SIMEUP.",
+        "en": "Free course on life-saving manoeuvres for infants and children, with the Red Cross and SIMEUP."
+      },
+      "coord": [
+        40.6283,
+        14.48702
+      ],
+      "fonte": {
+        "nome": "Positanonews, 7/10/2026",
+        "url": "https://www.positanonews.it/2026/10/positano-una-manovra-per-la-vita-in-piazza-flavio-gioia-il-corso-sulle-tecniche-salvavita-pediatriche/3859766"
+      },
+      "verificato": true
+    },
+    {
+      "id": "santa-caterina",
+      "titolo": {
+        "it": "Festa di Santa Caterina d'Alessandria",
+        "en": "Feast of St Catherine of Alexandria"
+      },
+      "data": "2026-11-25",
+      "luogo": {
+        "it": "Chiesa Nuova",
+        "en": "Chiesa Nuova"
+      },
+      "ricorrente": "annuale",
+      "fonte": {
+        "nome": "Calendario feste del Comune e delle parrocchie"
+      },
+      "verificato": true
+    },
+    {
+      "id": "luci-natale",
+      "titolo": {
+        "it": "Si accendono le luci del Natale",
+        "en": "Christmas lights switch-on"
+      },
+      "data": "2025-12-07",
+      "luogo": {
+        "it": "Piazza dei Mulini e Spiaggia Grande",
+        "en": "Piazza dei Mulini and Spiaggia Grande"
+      },
+      "nota": {
+        "it": "Accensione dell'albero, mercatini, banda e fuochi sulla spiaggia. Programma 2026 non ancora pubblicato.",
+        "en": "Tree lighting, Christmas market, band and fireworks on the beach. 2026 programme not yet published."
+      },
+      "ricorrente": "annuale",
+      "coord": [
+        40.62988,
+        14.48614
+      ],
+      "fonte": {
+        "nome": "Comune di Positano, edizione 2025",
+        "url": "https://comune.positano.sa.it/vivere-il-comune/eventi/manifestazione-artistica/si-accendono-le-luci-del-natale"
+      },
+      "verificato": false
+    },
+    {
+      "id": "sagra-zeppola",
+      "titolo": {
+        "it": "Sagra della Zeppola",
+        "en": "Zeppola Festival"
+      },
+      "data": "2026-12-28",
+      "fine": "2026-12-29",
+      "luogo": {
+        "it": "Spiaggia Grande",
+        "en": "Spiaggia Grande"
+      },
+      "nota": {
+        "it": "Degustazione, gara della «Zeppola d'oro», giochi e musica sulla spiaggia, dal mezzogiorno. Programma 2026 non ancora pubblicato.",
+        "en": "Tastings, the «Golden Zeppola» contest, games and music on the beach, from midday. 2026 programme not yet published."
+      },
+      "ricorrente": "annuale",
+      "coord": [
+        40.62905,
+        14.48655
+      ],
+      "fonte": {
+        "nome": "Infopoint del Comune; festadellazeppola.com",
+        "url": "http://festadellazeppola.com/",
+        "consultata": "2026-12-19"
       },
       "verificato": true
     }

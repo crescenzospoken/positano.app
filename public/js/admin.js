@@ -271,7 +271,7 @@
       }
       h += '<h2 class="titolo-sez">Dal sito del Comune · da guardare ' + nuoviSito.length + '</h2>' + (nuoviSito.length ? '<div class="elenco">' + nuoviSito.map(rigaSito).join('') + '</div>' : '<p class="note">Niente di nuovo.</p>');
       if (fatti.length) h += '<details style="margin-top:1rem"><summary style="cursor:pointer;font-weight:600;min-height:44px">Già trattati · ' + fatti.length + '</summary><div class="elenco">' + fatti.map(function (p) {
-        return '<div class="riga-l"><div><strong>' + esc(p.titolo) + '</strong><small>' + dataIt(p.quando) + ' · ' + (p.gestita.esito === 'avviso' ? 'diventato avviso' : 'non serviva') + ' · ' + esc(p.gestita.chi) + '</small></div>' +
+        return '<div class="riga-l"><div><strong>' + esc(p.titolo) + '</strong><small>' + dataIt(p.quando) + ' · ' + (p.gestita.esito === 'avviso' ? 'diventato avviso' : p.fonte === 'instagram' ? 'nascosto dall\'app' : 'non serviva') + ' · ' + esc(p.gestita.chi) + '</small></div>' +
           '<button class="btn secondario" data-ripristina="' + esc(p.id) + '">Rimetti tra i nuovi</button></div>';
       }).join('') + '</div></details>';
       $('tab').innerHTML = h;
@@ -283,7 +283,7 @@
       document.querySelectorAll('[data-prepara]').forEach(function (b) { b.onclick = function () { prepara(dati.post.find(function (x) { return x.id === b.getAttribute('data-prepara'); }), b, true); }; });
       if ($('leggi-ig')) $('leggi-ig').onclick = function () {
         const b = this; b.disabled = true; b.textContent = 'Leggo…';
-        api('POST', 'social/leggi', {}).then(function (r) { toast(r.saltato || ('Letti ' + r.letti + ' post, ' + r.trascritti + ' trascritti')); tabProposte(); }).catch(function (err) { toast(err.message); b.disabled = false; b.textContent = 'Leggi ora'; });
+        api('POST', 'social/leggi', {}).then(function (r) { toast(r.saltato || ('Letti ' + r.letti + ' post, ' + r.trascritti + ' trascritti, ' + (r.schede || 0) + ' schede')); tabProposte(); }).catch(function (err) { toast(err.message); b.disabled = false; b.textContent = 'Leggi ora'; });
       };
       document.querySelectorAll('[data-trascrivi]').forEach(function (b) {
         b.onclick = function () {
@@ -306,11 +306,12 @@
   }
   function rigaIg(p) {
     return '<div class="riga-l"><div><strong>' + esc(p.titolo) + '</strong><small>' + dataIt(p.quando) + ' · <a href="' + esc(p.link) + '" target="_blank" rel="noopener">apri su Instagram</a>' +
-      (p.n_foto ? ' · ' + p.n_foto + ' foto' + (p.trascritto ? ', testo letto' : ', testo da leggere') : '') + '</small>' +
+      (p.n_foto ? ' · ' + p.n_foto + ' foto' + (p.trascritto ? ', testo letto' : ', testo da leggere') : '') +
+      ' · ' + (p.scheda ? 'in app come ' + ({ avviso: 'avviso', evento: 'evento', info: 'notizia' }[p.scheda.tipo] || 'notizia') + ': «' + esc(p.scheda.titolo.it) + '»' : 'scheda in preparazione') + '</small>' +
       '<details><summary style="cursor:pointer">Testo</summary><p class="piccolo" style="white-space:pre-wrap">' + esc(p.testo) + '</p></details></div>' +
       '<div class="post-azioni"><button class="btn" data-prepara="' + esc(p.id) + '">Prepara l\'avviso</button>' +
       (p.trascritto ? '<button class="btn secondario" data-aperture="' + esc(p.id) + '">Usa per le aperture</button>' : (p.n_foto ? '<button class="btn secondario" data-trascrivi="' + esc(p.id) + '">Leggi il testo delle foto</button>' : '')) +
-      '<button class="btn secondario" data-ignora="' + esc(p.id) + '">Non serve</button></div></div>';
+      '<button class="btn secondario" data-ignora="' + esc(p.id) + '">Nascondi dall\'app</button></div></div>';
   }
   function rigaSito(p) {
     return '<div class="riga-l"><div><strong>' + esc(p.titolo) + '</strong><small>' + dataIt(p.quando) + ' · <a href="' + esc(p.link) + '" target="_blank" rel="noopener">apri sul sito</a></small></div>' +

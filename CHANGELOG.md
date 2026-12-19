@@ -3,6 +3,22 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.9.0] · 2026-12-19
+
+- I post del Comune su Instagram diventano informazioni dell'app: l'AI li legge (didascalia e testo nelle immagini) e ne fa un avviso, un evento o una notizia, con sintesi automatica dichiarata e link al post. Avvisi ed eventi compaiono nelle loro pagine e in home; le notizie dei giorni scorsi nel blocco «Dal Comune».
+- Nuova pagina «Post del Comune» con tutti i post recenti, la sintesi e il testo originale.
+- Redazione: in Proposte si vede come ogni post compare in app; «Nascondi dall'app» lo toglie.
+- Titolo dell'app: «Positano», senza sottotitolo.
+- Home più asciutta: via il saluto, la riga «Home: …», i pannelli vuoti (rifiuti senza raccolta, aperture senza calendario), le ripetizioni nell'allerta, le descrizioni delle tessere; gli eventi in home sono in forma breve.
+- Migrazione D1: `0006_social_schede.sql`.
+
+## [0.8.1] · 2026-12-19
+
+### Aggiornato
+- **Home: «Prossimi appuntamenti» solo se c'è qualcosa nelle prossime 3 settimane.** Prima mostrava anche una festa di giugno.
+- **Nuovo sottotitolo**: «Tutto quello che serve a Positano» (al posto di «La guida civica di Positano»).
+- **Contenuti dell'Infopoint del Comune** (il PDF dell'Ufficio del Turismo), così l'app lo sostituisce: Sagra della Zeppola (28-29 dicembre), Positano Mare, Sole e Cultura, Positano in Mostra; Soccorso Alpino (331 4597777); Grassi Junior e NLG Sorrento tra i traghetti; infoline del MAR (331 2085821). Orari di traghetti e bus, numeri utili, Sentiero degli Dei e altre feste c'erano già, e più aggiornati del PDF (che riporta gli orari estivi 2026).
+
 ## [0.8.0] · 2026-12-08
 
 ### Aggiunto

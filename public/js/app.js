@@ -9,6 +9,7 @@
   /* Sezioni: id, file dati, icona, categoria (colore del design system). Ordine della pagina «Tutto». */
   const SECTIONS = [
     { id: 'avvisi', file: null, icon: 'megafono', cat: 'istituzionale' },
+    { id: 'social', file: null, icon: 'megafono', cat: 'comunicati' },
     { id: 'emergenze', file: 'numeri-utili', icon: 'sos', cat: 'emergenze' },
     { id: 'servizi', file: 'servizi', icon: 'townhall', cat: 'comunicati' },
     { id: 'chiamo', file: 'chi-chiamo', icon: 'help', cat: 'istituzionale' },
@@ -136,7 +137,7 @@
 
   function share(title, hash) {
     const url = location.origin + location.pathname + hash;
-    if (navigator.share) { navigator.share({ title: title + ' · Positano.app', url: url }).catch(function () { /* annullato */ }); return; }
+    if (navigator.share) { navigator.share({ title: title + ' · Positano', url: url }).catch(function () { /* annullato */ }); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast(t('common.copied')); });
   }
 
@@ -282,6 +283,7 @@
       return occ ? Object.assign({}, e, { _da: occ.data, _a: occ.fine, _stimata: occ.stimata }) : null;
     }).filter(Boolean);
     list = unisciFeste(list, (cache._api && cache._api.feste) || [], iso);
+    list = eventiDaPost(list, iso);
     return list.sort(function (a, b) { return a._da.localeCompare(b._da); });
   }
   /* Feste dai calendari pubblici collegati nel pannello (link .ics): date vere al posto di quelle stimate, senza doppioni. */
@@ -306,7 +308,7 @@
     return list;
   }
 
-  function eventRow(e) {
+  function eventRow(e, breve) {
     const a = e._da.split('-');
     const range = e._a && e._a !== e._da ? ' – ' + dateLabel(e._a) : '';
     let h = '<article class="event" id="v-' + esc(e.id || '') + '"><div class="ev-date"><span class="d">' + Number(a[2]) + '</span><span class="m">' +
@@ -314,6 +316,8 @@
       '<div class="item-head"><h3>' + esc(pick(e.titolo)) + '</h3>' + badges(e) + (e.id ? shareBtn('#eventi/' + e.id, pick(e.titolo)) : '') + '</div>' +
       '<p class="sub">' + esc(dateLabel(e._da, { weekday: 'long' })) + range + (e.orario ? ' · ' + esc(pick(e.orario)) : '') + ' · ' + esc(relDay(e._da)) + '</p>';
     if (e.luogo) h += '<p class="addr">' + icon('pin') + '<span>' + esc(pick(e.luogo)) + '</span></p>';
+    if (breve) return h + '</div></article>';
+    if (e.auto) { h += (e.nota ? '<p>' + esc(pick(e.nota)) + '</p>' : '') + '<p class="src">' + esc(t('social.auto')) + '</p>' + fonteLine(e.fonte); return h + '</div></article>'; }
     if (e.nota) h += '<p>' + esc(pick(e.nota)) + '</p>';
     const acts = [];
     if (e.coord) acts.push('<a class="act" href="' + esc(mapHref(e.coord, pick(e.luogo))) + '" rel="noopener">' + icon('pin') + '<span>' + esc(t('common.map')) + '</span></a>');
@@ -384,9 +388,49 @@
     return Promise.all([loadJSON('avvisi'), loadAPI(), loadJSON('avvisi-comune')]).then(function (r) {
       const statici = (r[0] && r[0].avvisi || []).map(function (a) { return Object.assign({ categoria: a.livello === 'attenzione' ? 'emergenze' : 'istituzionale', stato: 'attivo' }, a); });
       const dinamici = r[1] && r[1].avvisi || [];
-      return { avvisi: dinamici.concat(statici), comune: r[2] && r[2].avvisi || [] };
+      const daiPost = postComune().filter(function (x) { return x.scheda && x.scheda.tipo === 'avviso' && !x.gia_avviso; }).map(avvisoDaPost);
+      return { avvisi: dinamici.concat(daiPost, statici), comune: r[2] && r[2].avvisi || [] };
     });
   }
+  /* ---------- post del Comune (Instagram) diventati informazioni dell'app ---------- */
+  function postComune() { return (cache._api && cache._api.social) || []; }
+  function fontePost(x) { return { nome: { it: 'Instagram del Comune', en: 'Town Hall Instagram' }, url: x.link }; }
+  function avvisoDaPost(x) {
+    const c = x.scheda;
+    return { id: x.id, titolo: c.titolo, testo: c.sintesi, categoria: c.categoria, dal: c.dal, al: c.al, stato: 'attivo', zone: c.zone || [], servizio: c.servizio || '', fonte: fontePost(x), auto: true };
+  }
+  function eventiDaPost(list, iso) {
+    postComune().forEach(function (x) {
+      const c = x.scheda;
+      if (!c || c.tipo !== 'evento' || !c.dal || (c.al || c.dal) < iso) return;
+      const chiavi = paroleChiave(pick(c.titolo));
+      const doppio = list.some(function (e) { return e._da <= c.dal && (e._a || e._da) >= c.dal && paroleChiave(pick(e.titolo)).some(function (w) { return chiavi.indexOf(w) !== -1; }); });
+      if (!doppio) list.push({ id: x.id, titolo: c.titolo, luogo: c.luogo || '', nota: c.sintesi, orario: c.ora || '', fonte: fontePost(x), auto: true, _da: c.dal < iso ? iso : c.dal, _a: c.al || c.dal });
+    });
+    return list;
+  }
+  function postCard(x) {
+    const c = x.scheda, tipo = c ? c.tipo : 'info', giorno = String(x.quando).slice(0, 10);
+    let h = '<article class="avviso" id="v-' + esc(x.id) + '"><div class="occhiello" style="' + catStyle(c ? c.categoria : 'comunicati') + '"><span>' + esc(t('social.tipo.' + tipo)) + '</span><span>' + esc(dateLabel(giorno, { month: 'short' })) + '</span></div><div class="filo"></div><div class="corpo">';
+    h += '<div class="item-head" style="padding-right:44px"><h3>' + esc(c ? pick(c.titolo) : x.titolo) + '</h3>' + shareBtn('#social/' + x.id, c ? pick(c.titolo) : x.titolo) + '</div>';
+    if (c && c.dal && tipo === 'evento') h += '<p class="sub">' + esc(dateLabel(c.dal, { weekday: 'long' }) + (c.al && c.al !== c.dal ? ' – ' + dateLabel(c.al) : '') + (c.ora ? ' · ' + c.ora : '') + (c.luogo ? ' · ' + c.luogo : '')) + '</p>';
+    if (c && pick(c.sintesi)) h += '<p>' + esc(pick(c.sintesi)) + '</p>';
+    if (x.testo) h += '<details class="post-orig"><summary>' + esc(t('social.originale')) + '</summary><p>' + esc(x.testo) + '</p></details>';
+    h += '<div class="acts"><a class="act" href="' + esc(x.link) + '" rel="noopener">' + icon('link') + '<span>' + esc(t('social.apri')) + '</span></a></div>';
+    if (c) h += '<p class="src">' + esc(t('social.auto')) + '</p>';
+    return h + '</div></article>';
+  }
+  function renderSocial() {
+    const s = section('social');
+    return loadAPI().then(function (api) {
+      let h = sectionHeader(s, null, t('social.intro'));
+      if (!api) return h + '<p class="note">' + esc(t('common.offline')) + '</p>';
+      const posts = api.social || [];
+      h += posts.length ? '<div class="avvisi">' + posts.map(postCard).join('') + '</div>' : '<p class="note">' + esc(t('social.vuoto')) + '</p>';
+      return h + reportLine('social');
+    });
+  }
+
   function avvisiAttivi(list, iso) {
     return list.filter(function (a) { return a.dal <= iso && a.al >= iso && a.stato !== 'risolto'; })
       .sort(function (a, b) { return (b.priorita || 0) - (a.priorita || 0) || (a.categoria === 'emergenze' ? -1 : 0) - (b.categoria === 'emergenze' ? -1 : 0) || String(b.dal).localeCompare(String(a.dal)); });
@@ -404,6 +448,7 @@
         (a.zone && a.zone.length ? '<span>' + icon('pin') + esc(a.zone.join(', ')) + '</span>' : '') + '</p>';
     }
     if (pick(a.testo)) h += '<p>' + esc(pick(a.testo)) + '</p>';
+    if (a.auto) h += '<p class="src">' + esc(t('social.auto')) + '</p>';
     if (a.tradotto && getLang() === 'en') h += '<p class="src">' + esc(t('common.autotrad')) + '</p>';
     if (a.aggiornamenti && a.aggiornamenti.length) {
       h += '<ol class="storia">' + a.aggiornamenti.slice().reverse().map(function (u) {
@@ -514,11 +559,6 @@
   const METEO = { 0: 'sereno', 1: 'sereno', 2: 'nuvoloso', 3: 'coperto', 45: 'nebbia', 48: 'nebbia', 51: 'pioviggine', 53: 'pioviggine', 55: 'pioviggine', 61: 'pioggia', 63: 'pioggia', 65: 'pioggiaforte', 66: 'pioggia', 67: 'pioggia', 71: 'neve', 73: 'neve', 75: 'neve', 80: 'rovesci', 81: 'rovesci', 82: 'pioggiaforte', 95: 'temporale', 96: 'temporale', 99: 'temporale' };
   function meteoTesto(code) { return t('meteo.' + (METEO[code] || 'nuvoloso')); }
 
-  function hello() {
-    const m = O.minutesRome();
-    return t(m < 13 * 60 ? 'home.hello.morning' : m < 18 * 60 ? 'home.hello.afternoon' : 'home.hello.evening');
-  }
-
   function livelloOggi(allerta, iso) {
     const g = allerta && allerta.giorni && allerta.giorni[iso];
     return g ? g : null;
@@ -545,11 +585,11 @@
     if (g.complessivo === 'verde') {
       return '<div class="allerta-ok"><span class="pallino"></span><span>' + esc(t('allerta.nessuna')) + '</span></div>';
     }
-    const rischi = ['idrogeologico', 'idraulico', 'temporali'].filter(function (k) { return g[k] && g[k] !== 'verde'; }).map(function (k) { return t('allerta.r.' + k) + ': ' + t('allerta.l.' + g[k]); });
+    const rischi = ['idrogeologico', 'idraulico', 'temporali'].filter(function (k) { return g[k] && g[k] !== 'verde'; }).map(function (k) { return t('allerta.r.' + k) + (g[k] !== g.complessivo ? ' (' + t('allerta.l.' + g[k]).toLowerCase() + ')' : ''); });
     return '<section class="allerta ' + esc(g.complessivo) + '"><div class="fascia"><span>' + esc(t('allerta.titolo')) + '</span><span>' + esc(t('common.today')) + '</span></div><div class="corpo">' +
       '<h2>' + esc(t('allerta.l.' + g.complessivo)) + '</h2><p>' + esc(rischi.join(' · ')) + '</p>' +
       (grande ? '<ul class="bullets">' + ['allerta.c1', 'allerta.c2', 'allerta.c3', 'allerta.c4'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') + '</ul>' : '<p class="note">' + esc(t('allerta.cosa')) + '</p>') +
-      '<p class="src">' + esc(t('common.source')) + ': <a href="' + esc(allerta.fonte.url) + '" rel="noopener">' + esc(allerta.fonte.nome) + '</a> · ' + esc(g.zona) + '</p></div></section>';
+      '<p class="src">' + esc(t('common.source')) + ': <a href="' + esc(allerta.fonte.url) + '" rel="noopener">' + esc(allerta.fonte.nome) + '</a></p></div></section>';
   }
 
   function blocco(id, ctx) {
@@ -566,11 +606,19 @@
         return '<h2 class="titolo-sez">' + esc(t('home.alerts')) + '</h2><div class="avvisi">' + att.slice(0, 3).map(function (a) { return avvisoCard(a, iso); }).join('') + com.map(comuneLink).join('') + '</div>' +
           '<p><a class="more" href="#avvisi">' + esc(t('home.avvisi.tutti')) + ' ' + icon('chevron') + '</a></p>';
       }
+      case 'social': {
+        const vicini = postComune().filter(function (x) { return (!x.scheda || x.scheda.tipo === 'info') && String(x.quando).slice(0, 10) >= O.addDays(iso, -4); }).slice(0, 2);
+        if (!vicini.length) return '';
+        return '<h2 class="titolo-sez">' + esc(t('social.home')) + '</h2><div class="menu">' + vicini.map(function (x) {
+          return '<a class="menu-row" href="#social/' + esc(x.id) + '"><span class="menu-b" style="background:var(--c-comunicati)"></span><span><strong>' + esc(x.scheda ? pick(x.scheda.titolo) : x.titolo) + '</strong><small>' +
+            esc(dateLabel(String(x.quando).slice(0, 10), { month: 'short' })) + '</small></span>' + icon('chevron', 'chev') + '</a>';
+        }).join('') + '</div><p><a class="more" href="#social">' + esc(t('social.tutti')) + ' ' + icon('chevron') + '</a></p>';
+      }
       case 'rifiuti': {
         const tonight = wasteFor(ctx.rifiuti, iso);
-        if (!tonight) return '';
+        if (!tonight || !tonight.length) return '';
         return '<a class="pannello" href="#rifiuti"><span class="ic-big" style="' + catStyle('ambiente') + '">' + icon('recycle') + '</span><span><span class="k">' + esc(t('home.waste.today')) + '</span>' +
-          '<span class="v">' + (tonight.length ? tonight.map(fraz).join(' ') : esc(t('home.waste.none'))) + '</span></span>' + icon('chevron', 'chev') + '</a>';
+          '<span class="v">' + tonight.map(fraz).join(' ') + '</span></span>' + icon('chevron', 'chev') + '</a>';
       }
       case 'partenze':
         return targheBox(ctx.trasporti, iso) + departuresBox(ctx.trasporti, iso);
@@ -582,9 +630,10 @@
         }).join('') + '</div>';
       }
       case 'eventi': {
-        const evs = upcomingEvents(ctx.eventi).filter(function (e) { return !e._stimata; }).slice(0, 3);
+        const entro = O.addDays(iso, 21);   // in home solo ciò che arriva nelle prossime 3 settimane
+        const evs = upcomingEvents(ctx.eventi).filter(function (e) { return !e._stimata && e._da <= entro; }).slice(0, 3);
         if (!evs.length) return '';
-        return '<h2 class="titolo-sez">' + esc(t('home.events')) + '</h2>' + evs.map(eventRow).join('') + '<p><a class="more" href="#eventi">' + esc(t('home.events.all')) + ' ' + icon('chevron') + '</a></p>';
+        return '<h2 class="titolo-sez">' + esc(t('home.events')) + '</h2>' + evs.map(function (e) { return eventRow(e, true); }).join('') + '<p><a class="more" href="#eventi">' + esc(t('home.events.all')) + ' ' + icon('chevron') + '</a></p>';
       }
       case 'servizi':
         return '<h2 class="titolo-sez">' + esc(t('home.servizi')) + '</h2><div class="scorciatoie">' +
@@ -594,9 +643,10 @@
         const ap = ctx.api && ctx.api.aperture;
         if (!ap) return '';
         const loc = ap.locali || [];
+        if (!loc.length) return '';
         const n = loc.filter(function (l) { return apertoIl(l, iso); }).length;
         return '<a class="pannello" href="#inverno"><span class="ic-big" style="' + catStyle('extra') + '">' + icon('snow') + '</span><span><span class="k">' + esc(pick(ap.stagione && ap.stagione.titolo) || t('sec.inverno')) + '</span><span class="v">' +
-          esc(loc.length ? t('inverno.aperti', { n: n, tot: loc.length }) : t('inverno.vuoto.home')) + '</span></span>' + icon('chevron', 'chev') + '</a>';
+          esc(t('inverno.aperti', { n: n, tot: loc.length })) + '</span></span>' + icon('chevron', 'chev') + '</a>';
       }
       case 'mare': {
         const m = ctx.meteo && ctx.meteo.mare;
@@ -631,15 +681,15 @@
         return '<a class="pannello" href="' + esc(c.whatsapp) + '" rel="noopener"><span class="ic-big" style="background:#1D7A4C;color:#fff">' + icon('chat') + '</span><span><span class="k">' + esc(t('canale.k')) + '</span><span class="v">' + esc(c.nome_whatsapp || t('canale.v')) + '</span></span>' + icon('link', 'chev') + '</a>';
       }
       case 'sezioni':
-        return '<h2 class="titolo-sez">' + esc(t('home.sections')) + '</h2><div class="tiles">' + SECTIONS.filter(function (s) { return !s.nascosta && s.id !== 'info' && s.id !== 'avvisi'; }).map(tile).join('') + '</div>';
+        return '<h2 class="titolo-sez">' + esc(t('home.sections')) + '</h2><div class="tiles">' + SECTIONS.filter(function (s) { return !s.nascosta && s.id !== 'info' && s.id !== 'avvisi'; }).map(function (s) { return tile(s, true); }).join('') + '</div>';
     }
     return '';
   }
   function scorciatoia(href, ic, label) { return '<a class="scorciatoia" href="' + esc(href) + '">' + icon(ic) + '<span>' + esc(label) + '</span></a>'; }
 
-  function tile(s) {
+  function tile(s, breve) {
     return '<a class="tile" href="#' + s.id + '"><span class="tile-b" style="background:var(--c-' + s.cat + ')"></span><span class="tile-in">' + icon(s.icon) +
-      '<span class="tile-t">' + esc(t('sec.' + s.id)) + '</span><span class="tile-d">' + esc(t('desc.' + s.id)) + '</span></span></a>';
+      '<span class="tile-t">' + esc(t('sec.' + s.id)) + '</span>' + (breve ? '' : '<span class="tile-d">' + esc(t('desc.' + s.id)) + '</span>') + '</span></a>';
   }
 
   function renderHome(anteprima) {
@@ -649,10 +699,10 @@
       const scelta = scegliModo(ctx.home, cfg, ctx.allerta, ctx.iso, anteprima);
       ctx.modo = scelta.modo;
       const sun = O.sunTimes(ctx.iso);
-      let h = '<section class="hero"><p class="hero-k">' + esc(hello()) + '</p><h1 tabindex="-1">' + esc(dateLabel(ctx.iso, { weekday: 'long' })) + '</h1><p class="hero-riga">';
+      let h = '<section class="hero"><h1 tabindex="-1">' + esc(dateLabel(ctx.iso, { weekday: 'long' })) + '</h1><p class="hero-riga">';
       if (ctx.meteo && ctx.meteo.ora) h += '<span class="meteo">' + Math.round(ctx.meteo.ora.temperatura) + '° · ' + esc(meteoTesto(ctx.meteo.ora.codice)) + '</span>';
       if (sun) h += '<span>' + icon('sun') + esc(t('home.sunrise')) + ' ' + esc(O.formatTime(sun.alba, getLang())) + '</span><span>' + icon('sunset') + esc(t('home.sunset')) + ' ' + esc(O.formatTime(sun.tramonto, getLang())) + '</span>';
-      h += '</p><p class="modo"><i style="background:var(--c-' + esc(ctx.modo.colore || 'istituzionale') + ')"></i>' + esc(t('home.modo', { m: pick(ctx.modo.nome) })) + (scelta.perche === 'anteprima' ? ' · ' + esc(t('home.anteprima')) + ' · <a href="#home">' + esc(t('home.esci')) + '</a>' : '') + '</p></section>';
+      h += '</p>' + (scelta.perche === 'anteprima' ? '<p class="modo"><i style="background:var(--c-' + esc(ctx.modo.colore || 'istituzionale') + ')"></i>' + esc(t('home.modo', { m: pick(ctx.modo.nome) })) + ' · ' + esc(t('home.anteprima')) + ' · <a href="#home">' + esc(t('home.esci')) + '</a></p>' : '') + '</section>';
       if (cfg && cfg.messaggio && pick(cfg.messaggio)) {
         h += '<div class="messaggio"><div class="fascia" style="' + catStyle(ctx.modo.colore) + '">' + esc(t('home.messaggio')) + '</div><div class="filo" style="height:3px;background:var(--filo)"></div><p>' + esc(pick(cfg.messaggio)) + '</p></div>';
       }
@@ -747,7 +797,8 @@
       });
       const api = r[r.length - 2], av = r[r.length - 1];
       if (api && api.aperture) (api.aperture.locali || []).forEach(function (l) { add('inverno', 'l' + l.id, l.nome, [l.nome, l.zona, l.nota, t('locale.' + l.categoria), 'aperto inverno open winter']); });
-      (av.avvisi || []).forEach(function (a) { add('avvisi', a.id, a.titolo, [a.titolo, a.testo]); });
+      (av.avvisi || []).forEach(function (a) { if (!a.auto) add('avvisi', a.id, a.titolo, [a.titolo, a.testo]); });
+      ((api && api.social) || []).forEach(function (x) { add('social', x.id, x.scheda ? x.scheda.titolo : x.titolo, [x.scheda && x.scheda.titolo, x.scheda && x.scheda.sintesi, x.testo]); });
       index = out;
       return out;
     });
@@ -878,6 +929,7 @@
     else if (page === 'rifiuti') p = renderRifiuti();
     else if (page === 'eventi') p = renderEventi();
     else if (page === 'avvisi') p = renderAvvisi();
+    else if (page === 'social') p = renderSocial();
     else if (page === 'inverno') p = renderInverno();
     else if (page === 'info') p = renderInfo();
     else if (page === 'post') p = window.PA_POST ? window.PA_POST.render(API, r.item) : Promise.resolve('');
@@ -885,7 +937,7 @@
     else p = renderSection(section(page));
     return p.then(function (html) {
       view.innerHTML = html + '<p class="fede">' + esc(t('footer.fede')) + '</p>';
-      document.title = (page === 'home' ? 'Positano.app · ' + t('app.tagline') : t('sec.' + page) + ' · Positano.app');
+      document.title = page === 'home' ? 'Positano' : t('sec.' + page) + ' · Positano';
       if (page === 'rifiuti') fillGlossario();
       if (page === 'post' && window.PA_POST) window.PA_POST.init(API, r.item);
       if (window.PA_COMUNE && window.PA_COMUNE.init) window.PA_COMUNE.init(page, API, r.item);

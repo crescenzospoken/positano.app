@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-05",
+  "aggiornato": "2026-12-19",
   "intro": {
     "it": "In pericolo chiama il 112: è gratuito e funziona anche senza credito. Qui sotto i numeri giusti per tutto il resto.",
     "en": "In danger, call 112: it is free and works without credit. Below, the right numbers for everything else."
@@ -398,6 +398,28 @@
             "data": "2017-01-01"
           },
           "verificato": false
+        },
+        {
+          "id": "soccorso-alpino",
+          "nome": {
+            "it": "Soccorso Alpino",
+            "en": "Mountain rescue"
+          },
+          "nota": {
+            "it": "Per incidenti sui sentieri (Sentiero degli Dei, scalinate). In emergenza chiama prima il 112 o il 118.",
+            "en": "For accidents on the trails (Path of the Gods, steps). In an emergency call 112 or 118 first."
+          },
+          "tel": [
+            {
+              "n": "331 4597777"
+            }
+          ],
+          "cerca": "soccorso alpino sentiero degli dei montagna escursione cnsas",
+          "fonte": {
+            "nome": "Infopoint del Comune di Positano (Ufficio del Turismo)",
+            "consultata": "2026-12-19"
+          },
+          "verificato": true
         }
       ]
     },

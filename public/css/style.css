@@ -324,3 +324,6 @@ h1:focus,h3:focus,article:focus{outline:none}
 .chiedi-capito{color:var(--ink2);font-size:.9rem;margin:.2rem 0 .5rem}
 .chiedi-ai{color:var(--ink2);font-size:.82rem;margin-top:.5rem}
 .chiedi-ai summary{cursor:pointer}
+.post-orig{margin:.3rem 0 .5rem}
+.post-orig summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--ink2);padding:.7rem 0}
+.post-orig p{white-space:pre-line;font-size:.92rem;color:var(--ink2)}

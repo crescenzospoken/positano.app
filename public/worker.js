@@ -42,7 +42,7 @@ export default {
     ctx.waitUntil((async function () {
       try { console.log('albo', JSON.stringify(await sincronizzaAlbo(env))); } catch (e) { console.error('albo', e && e.message); }
       try { console.log('calendari', JSON.stringify(await sincronizzaCalendari(env))); } catch (e) { console.error('calendari', e && e.message); }
-      try { console.log('instagram', JSON.stringify(await sincronizzaInstagram(env))); } catch (e) { console.error('instagram', e && e.message); }
+      try { console.log('instagram', JSON.stringify(await sincronizzaInstagram(env, 25, (await leggiConfig(env, 'zone')) || ZONE_BASE))); } catch (e) { console.error('instagram', e && e.message); }
       try {
         await env.DB.prepare("DELETE FROM visite WHERE giorno < date('now', '-400 day')").run();
         await env.DB.prepare('DELETE FROM errori WHERE firma NOT IN (SELECT firma FROM errori ORDER BY ultimo DESC LIMIT 300)').run();
@@ -140,7 +140,7 @@ async function api(req, env, url) {
 
   if (p === '/api/proposte' && m === 'GET') return proposte(env, url);
   if (p === '/api/social/leggi' && m === 'POST') {
-    const esito = await sincronizzaInstagram(env, 100);
+    const esito = await sincronizzaInstagram(env, 100, (await leggiConfig(env, 'zone')) || ZONE_BASE);
     await registra(env, utente, 'leggi', 'Instagram del Comune', null, null);
     return json(esito);
   }
@@ -193,6 +193,11 @@ async function pubblico(env) {
     env.DB.prepare("SELECT albo_id, registro, oggetto, pub_da, pub_a FROM albo WHERE categoria LIKE 'CONVOCAZIONE CONSIGLIO%' AND pub_a >= date('now') ORDER BY pub_da DESC, albo_id DESC LIMIT 3").all(),
     leggiConfig(env, 'albo_stato')
   ]);
+  let social = [];
+  try {
+    social = (await env.DB.prepare("SELECT s.id, s.quando, s.testo, s.link, s.scheda, p.esito FROM social s LEFT JOIN proposte p ON p.ig_id = 'ig-' || s.id " +
+      "WHERE p.esito IS NULL OR p.esito != 'ignorata' ORDER BY s.quando DESC LIMIT 30").all()).results.map(postPubblico);
+  } catch (e) { social = []; }
   const ev = cal || {};
   return json({
     generato: ora(),
@@ -204,6 +209,7 @@ async function pubblico(env) {
     albo: albo.results,
     consiglio: { redazione: consiglio || {}, convocazioni: convocazioni.results },
     feste: ev.eventi || [],
+    social: social,
     fonti: { albo: alboStato ? alboStato.letto : null, albo_url: ALBO_URL, calendari: ev.letto || null }
   }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
 }
@@ -217,6 +223,10 @@ function avvisoPubblico(r) {
     fonte: r.fonte_nome ? { nome: r.fonte_nome, url: r.fonte_url || undefined } : undefined, priorita: r.priorita, aggiornato: r.aggiornato,
     zone: parse(r.zone, []), servizio: r.servizio || '', tradotto: !!r.tradotto_auto
   };
+}
+/* Un post del Comune per l'app: didascalia, link e scheda automatica. «gia_avviso»: la redazione ne ha fatto un avviso, non si duplica. */
+function postPubblico(r) {
+  return { id: 'ig' + r.id, quando: r.quando, link: r.link, testo: String(r.testo || '').slice(0, 2000), titolo: titoloPost(r.testo), scheda: parse(r.scheda, null), gia_avviso: r.esito === 'avviso' };
 }
 function parse(s, d) { try { return JSON.parse(s); } catch (e) { return d; } }
 
@@ -587,7 +597,7 @@ async function proposte(env, url) {
     }).concat(social.map(function (x) {
       const id = 'ig-' + x.id;
       return { id: id, fonte: 'instagram', titolo: titoloPost(x.testo), quando: String(x.quando).slice(0, 10), link: x.link, n_foto: parse(x.foto, []).length,
-        testo: x.testo + (x.trascritto ? '\n\nTesto nelle immagini (trascritto in automatico):\n' + x.trascritto : ''), trascritto: !!x.trascritto, gestita: gestite[id] || null };
+        testo: x.testo + (x.trascritto ? '\n\nTesto nelle immagini (trascritto in automatico):\n' + x.trascritto : ''), trascritto: !!x.trascritto, scheda: parse(x.scheda, null), gestita: gestite[id] || null };
     })) });
 }
 
