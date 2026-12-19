@@ -1,22 +1,22 @@
 {
- "aggiornato": "2026-12-19T17:02:46.886Z",
+ "aggiornato": "2026-12-19T21:16:30.452Z",
  "fonte": {
   "nome": "Open-Meteo (CC BY 4.0)",
   "url": "https://open-meteo.com/"
  },
  "ora": {
-  "temperatura": 15.6,
-  "percepita": 14.4,
-  "pioggia": 0.23,
-  "codice": 80,
-  "vento": 16.1,
-  "raffiche": 44.6
+  "temperatura": 16.1,
+  "percepita": 14.5,
+  "pioggia": 0.13,
+  "codice": 61,
+  "vento": 16.3,
+  "raffiche": 43.9
  },
  "giorni": [
   {
    "data": "2026-12-19",
    "codice": 80,
-   "max": 16.2,
+   "max": 16.3,
    "min": 14.7,
    "pioggia_prob": 100,
    "vento_max": 27.3,
@@ -25,10 +25,10 @@
   {
    "data": "2026-12-20",
    "codice": 81,
-   "max": 17.2,
+   "max": 17.6,
    "min": 14.4,
    "pioggia_prob": 100,
-   "vento_max": 26.4,
+   "vento_max": 26.9,
    "onde_max": 1.78
   },
   {
@@ -42,7 +42,7 @@
   }
  ],
  "mare": {
-  "onde": 1.72,
+  "onde": 1.58,
   "acqua": 17.6
  }
 }
