@@ -111,7 +111,7 @@ export async function trascriviPost(env, id) {
   const p = await env.DB.prepare('SELECT foto FROM social WHERE id = ?').bind(id).first();
   if (!p) return null;
   const t = await trascrivi(env, JSON.parse(p.foto || '[]'));
-  if (t) await env.DB.prepare('UPDATE social SET trascritto = ?, scheda = NULL WHERE id = ?').bind(t, id).run();
+  if (t) await env.DB.prepare('UPDATE social SET trascritto = ?, scheda = CASE WHEN scheda LIKE '%"fissa":true%' THEN scheda ELSE NULL END WHERE id = ?').bind(t, id).run();
   return t;
 }
 
@@ -130,7 +130,7 @@ export async function sincronizzaInstagram(env, quanti, zone) {
   let trascritti = 0;
   for (const p of da) {
     const t = await trascrivi(env, JSON.parse(p.foto || '[]'));
-    if (t) { await env.DB.prepare('UPDATE social SET trascritto = ?, scheda = NULL WHERE id = ?').bind(t, p.id).run(); trascritti++; }
+    if (t) { await env.DB.prepare('UPDATE social SET trascritto = ?, scheda = CASE WHEN scheda LIKE '%"fissa":true%' THEN scheda ELSE NULL END WHERE id = ?').bind(t, p.id).run(); trascritti++; }
   }
   const schede = await faiSchede(env, zone || []);
   await env.DB.prepare("DELETE FROM social WHERE quando < datetime('now', ?)").bind('-' + GIORNI_CONSERVATI + ' day').run();
@@ -145,7 +145,8 @@ export function titolo(testo) {
   return lettere.length >= 4 && maiuscole.length / lettere.length > 0.8 ? t.charAt(0) + t.slice(1).toLowerCase() : t;
 }
 
-/* Schede dei post recenti ancora da leggere: prima si aspetta il testo delle immagini (fino a 6 ore), poi si va comunque. */
+/* Una scheda con «fissa»: true è stata scritta o corretta a mano e non si rifà.
+   Schede dei post recenti ancora da leggere: prima si aspetta il testo delle immagini (fino a 6 ore), poi si va comunque. */
 export async function faiSchede(env, zone) {
   if (!env.AI || typeof env.AI.run !== 'function') return 0;
   const da = new Date(Date.now() - GIORNI_SCHEDE * 864e5).toISOString().slice(0, 10);
