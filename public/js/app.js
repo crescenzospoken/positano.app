@@ -464,7 +464,7 @@
       const r = rr[0], zone = (rr[1] && rr[1].zone) || [], z = zone.indexOf(miaZona()) !== -1 ? miaZona() : '';
       const iso = today();
       const attivi = avvisiAttivi(r.avvisi, iso).filter(function (a) { return perZona(a, z); });
-      const recenti = r.avvisi.filter(function (a) { return attivi.indexOf(a) === -1 && perZona(a, z) && a.al >= O.addDays(iso, -30) && a.dal <= iso; });
+      const recenti = r.avvisi.filter(function (a) { return !a.auto && attivi.indexOf(a) === -1 && perZona(a, z) && a.al >= O.addDays(iso, -30) && a.dal <= iso; });
       let h = sectionHeader(s, null, t('avvisi.intro'));
       if (zone.length) {
         h += '<label class="scegli-zona">' + esc(t('zona.filtra')) + '<select data-zona>' + '<option value="">' + esc(t('zona.tutte')) + '</option>' +

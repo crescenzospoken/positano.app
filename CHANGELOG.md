@@ -3,6 +3,10 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.9.2] · 2026-12-19
+
+- Schede dei post: i racconti di cose già avvenute sono notizie, non avvisi; un post senza testo aspetta la lettura delle immagini; gli avvisi presi dai post, una volta scaduti, non compaiono fra i «conclusi».
+
 ## [0.9.1] · 2026-12-19
 
 - Eventi: solo quelli del prossimo mese con data certa, raggruppati per giorno. Via l'elenco «Ogni anno · di solito il…».

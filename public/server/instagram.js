@@ -151,7 +151,7 @@ export async function faiSchede(env, zone) {
   if (!env.AI || typeof env.AI.run !== 'function') return 0;
   const da = new Date(Date.now() - GIORNI_SCHEDE * 864e5).toISOString().slice(0, 10);
   const attesa = new Date(Date.now() - ORE_ATTESA_FOTO * 36e5).toISOString();
-  const righe = (await env.DB.prepare("SELECT id, quando, testo, trascritto FROM social WHERE scheda IS NULL AND quando >= ? AND (trascritto IS NOT NULL OR foto = '[]' OR quando < ?) ORDER BY quando DESC LIMIT ?")
+  const righe = (await env.DB.prepare("SELECT id, quando, testo, trascritto FROM social WHERE scheda IS NULL AND (testo != '' OR trascritto IS NOT NULL) AND quando >= ? AND (trascritto IS NOT NULL OR foto = '[]' OR quando < ?) ORDER BY quando DESC LIMIT ?")
     .bind(da, attesa, SCHEDE_PER_GIRO).all()).results;
   const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
   let n = 0;
