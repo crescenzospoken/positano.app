@@ -123,9 +123,7 @@
 
   function fonteLine(f) {
     if (!f) return '';
-    return '<p class="src">' + esc(t('common.source')) + ': ' + (f.url ? '<a href="' + esc(f.url) + '" rel="noopener">' + esc(pick(f.nome) || f.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>' : esc(pick(f.nome))) +
-      (f.data ? ' · ' + esc(dateLabel(f.data, { year: 'numeric', month: 'short' })) : '') +
-      (f.consultata ? ' · ' + esc(t('common.checked')) + ' ' + esc(dateLabel(f.consultata, { year: 'numeric', month: 'short' })) : '') + '</p>';
+    return '<p class="src">' + esc(t('common.source')) + ': ' + (f.url ? '<a href="' + esc(f.url) + '" rel="noopener">' + esc(pick(f.nome) || f.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>' : esc(pick(f.nome))) + '</p>';
   }
 
   function toast(msg) {
@@ -284,10 +282,11 @@
     }).filter(Boolean);
     list = unisciFeste(list, (cache._api && cache._api.feste) || [], iso);
     list = eventiDaPost(list, iso);
-    return list.sort(function (a, b) { return a._da.localeCompare(b._da); });
+    const quando = function (e) { const m = String(pick(e.orario) || '').match(/^(\d{1,2}):(\d{2})/); return e._da + ' ' + (m ? ('0' + m[1]).slice(-2) + ':' + m[2] : '00:00'); };
+    return list.sort(function (a, b) { return quando(a).localeCompare(quando(b)); });
   }
   /* Feste dai calendari pubblici collegati nel pannello (link .ics): date vere al posto di quelle stimate, senza doppioni. */
-  const PAROLE_VUOTE = ['festa', 'della', 'delle', 'dello', 'chiesa', 'nuova', 'martire', 'apostolo', 'madonna', 'santa', 'santo', 'maria'];
+  const PAROLE_VUOTE = ['festa', 'della', 'delle', 'dello', 'chiesa', 'nuova', 'martire', 'apostolo', 'madonna', 'santa', 'santo', 'maria', 'natale', 'positano', 'piazza', 'bambini'];
   function paroleChiave(s) { return norm(s).replace(/[^a-z ]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 4 && PAROLE_VUOTE.indexOf(w) === -1; }); }
   function unisciFeste(list, feste, iso) {
     feste.forEach(function (f) {
@@ -308,16 +307,17 @@
     return list;
   }
 
-  function eventRow(e, breve) {
+  function eventRow(e, breve, colGiorno) {
     const a = e._da.split('-');
     const range = e._a && e._a !== e._da ? ' – ' + dateLabel(e._a) : '';
     let h = '<article class="event" id="v-' + esc(e.id || '') + '"><div class="ev-date"><span class="d">' + Number(a[2]) + '</span><span class="m">' +
       esc(dateLabel(e._da, { day: undefined, month: 'short' })) + '</span></div><div class="ev-body">' +
       '<div class="item-head"><h3>' + esc(pick(e.titolo)) + '</h3>' + badges(e) + (e.id ? shareBtn('#eventi/' + e.id, pick(e.titolo)) : '') + '</div>' +
-      '<p class="sub">' + esc(dateLabel(e._da, { weekday: 'long' })) + range + (e.orario ? ' · ' + esc(pick(e.orario)) : '') + ' · ' + esc(relDay(e._da)) + '</p>';
+      '<p class="sub">' + (colGiorno ? (e.orario ? esc(pick(e.orario)) : (range ? esc(t('eventi.finoal', { d: dateLabel(e._a) })) : '')) :
+        esc(dateLabel(e._da, { weekday: 'long' })) + range + (e.orario ? ' · ' + esc(pick(e.orario)) : '') + ' · ' + esc(relDay(e._da))) + '</p>';
     if (e.luogo) h += '<p class="addr">' + icon('pin') + '<span>' + esc(pick(e.luogo)) + '</span></p>';
     if (breve) return h + '</div></article>';
-    if (e.auto) { h += (e.nota ? '<p>' + esc(pick(e.nota)) + '</p>' : '') + '<p class="src">' + esc(t('social.auto')) + '</p>' + fonteLine(e.fonte); return h + '</div></article>'; }
+    if (e.auto) return h + (pick(e.nota) ? '<p>' + esc(pick(e.nota)) + '</p>' : '') + '</div></article>';
     if (e.nota) h += '<p>' + esc(pick(e.nota)) + '</p>';
     const acts = [];
     if (e.coord) acts.push('<a class="act" href="' + esc(mapHref(e.coord, pick(e.luogo))) + '" rel="noopener">' + icon('pin') + '<span>' + esc(t('common.map')) + '</span></a>');
@@ -336,12 +336,6 @@
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + d1, 'DTEND;VALUE=DATE:' + d2,
       'SUMMARY:' + txt(pick(e.titolo)), 'LOCATION:' + txt(pick(e.luogo) + ', Positano'), 'DESCRIPTION:' + txt(pick(e.nota)), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-  }
-
-  function eventRowEstimated(e) {
-    const range = e._a && e._a !== e._da ? dateLabel(e._da, { month: undefined }) + '-' + dateLabel(e._a) : dateLabel(e._da);
-    return '<a class="menu-row" href="#eventi/' + esc(e.id || '') + '" id="v-' + esc(e.id || '') + '"><span class="menu-b" style="background:var(--c-cultura)"></span><span><strong>' + esc(pick(e.titolo)) + '</strong>' +
-      '<small>' + esc(t('eventi.usually', { d: range })) + (e.luogo ? ' · ' + esc(pick(e.luogo)) : '') + '</small></span></a>';
   }
 
   function filtraEventi(list, f) {
@@ -367,19 +361,16 @@
       h += '<div class="filtri" role="group" aria-label="' + esc(t('eventi.quando')) + '">' + ['tutti', 'oggi', 'domani', 'weekend'].map(function (f) {
         return '<button type="button" class="filtro" data-filtro-eventi="' + f + '" aria-pressed="' + (stato.filtroEventi === f) + '">' + esc(t('eventi.f.' + f)) + '</button>';
       }).join('') + '</div>';
-      const certi = filtraEventi(list.filter(function (e) { return !e._stimata; }), stato.filtroEventi);
-      const stimati = list.filter(function (e) { return e._stimata; });
+      const entro = O.addDays(today(), 31);   // solo ciò che arriva nel prossimo mese, con date certe
+      const certi = filtraEventi(list.filter(function (e) { return !e._stimata && e._da <= entro; }), stato.filtroEventi);
       if (!certi.length) h += '<p class="note">' + esc(t(stato.filtroEventi === 'tutti' ? 'eventi.none' : 'eventi.none.filtro')) + '</p>';
-      let lastMonth = '';
+      let ultimo = '';
       certi.forEach(function (e) {
-        const m = e._da.slice(0, 7);
-        if (m !== lastMonth) { h += '<h2 class="titolo-sez">' + esc(dateLabel(e._da, { day: undefined, month: 'long', year: 'numeric' })) + '</h2>'; lastMonth = m; }
-        h += eventRow(e);
+        if (e._da !== ultimo) { h += '<h2 class="titolo-sez">' + esc(dateLabel(e._da, { weekday: 'long' })) + '</h2>'; ultimo = e._da; }
+        h += eventRow(e, false, true);
       });
-      if (stimati.length && stato.filtroEventi === 'tutti') {
-        h += '<h2 class="titolo-sez">' + esc(t('eventi.yearly')) + '</h2><p class="note" style="margin-bottom:.6rem">' + esc(t('eventi.yearly.note')) + '</p><div class="menu">' + stimati.map(eventRowEstimated).join('') + '</div>';
-      }
-      return h + updatedLine(data) + reportLine('eventi');
+      if (certi.some(function (e) { return e.auto; })) h += '<p class="src"><a href="#social">' + esc(t('eventi.daipost')) + '</a></p>';
+      return h + reportLine('eventi');
     });
   }
 
@@ -402,10 +393,15 @@
   function eventiDaPost(list, iso) {
     postComune().forEach(function (x) {
       const c = x.scheda;
-      if (!c || c.tipo !== 'evento' || !c.dal || (c.al || c.dal) < iso) return;
-      const chiavi = paroleChiave(pick(c.titolo));
-      const doppio = list.some(function (e) { return e._da <= c.dal && (e._a || e._da) >= c.dal && paroleChiave(pick(e.titolo)).some(function (w) { return chiavi.indexOf(w) !== -1; }); });
-      if (!doppio) list.push({ id: x.id, titolo: c.titolo, luogo: c.luogo || '', nota: c.sintesi, orario: c.ora || '', fonte: fontePost(x), auto: true, _da: c.dal < iso ? iso : c.dal, _a: c.al || c.dal });
+      if (!c) return;
+      const voci = c.eventi && c.eventi.length ? c.eventi : (c.tipo === 'evento' && c.dal ? [{ titolo: c.titolo, data: c.dal, fine: c.al, ora: c.ora, luogo: c.luogo, nota: c.sintesi }] : []);
+      voci.forEach(function (v, i) {
+        const fine = v.fine || v.data;
+        if (!v.data || fine < iso) return;
+        const chiavi = paroleChiave(pick(v.titolo));
+        const doppio = list.some(function (e) { return e._da <= v.data && (e._a || e._da) >= v.data && (!v.ora || !e.orario || v.ora === e.orario) && paroleChiave(pick(e.titolo)).some(function (w) { return chiavi.indexOf(w) !== -1; }); });
+        if (!doppio) list.push({ id: x.id + '-' + i, titolo: v.titolo, luogo: v.luogo || '', nota: v.nota || '', orario: v.ora || '', fonte: fontePost(x), auto: true, _da: v.data < iso ? iso : v.data, _a: fine });
+      });
     });
     return list;
   }
@@ -792,7 +788,7 @@
             add(s.id, v.id, v.nome, [v.nome, v.sottotitolo, v.nota, g.titolo, v.cerca, v.tel, v.indirizzo].concat(v.dettagli || [], v.punti || []));
           });
         });
-        if (s.id === 'eventi') (d.eventi || []).forEach(function (e) { add('eventi', e.id, e.titolo, [e.titolo, e.luogo, e.nota, e.cerca]); });
+        if (s.id === 'eventi') upcomingEvents(d).filter(function (e) { return !e._stimata && e._da <= O.addDays(today(), 31); }).forEach(function (e) { add('eventi', e.id, e.titolo, [e.titolo, e.luogo, e.nota, e.cerca]); });
         if (s.id === 'rifiuti') (d.glossario || []).forEach(function (g) { add('rifiuti', null, g.voce, [g.voce, g.dove, g.cerca]); });
       });
       const api = r[r.length - 2], av = r[r.length - 1];

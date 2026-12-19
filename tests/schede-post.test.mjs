@@ -34,3 +34,16 @@ test('un evento con fine prima dell\'inizio dura un giorno', () => {
   assert.equal(s.al, '2026-12-26');
   assert.equal(s.ora, '18:30');
 });
+
+test('un post con più appuntamenti diventa un elenco di eventi', () => {
+  const s = pulisciScheda({ tipo: 'info', titolo_it: 'Appuntamenti dal 20 al 25 dicembre', eventi: [
+    { titolo_it: 'Brindisi della vigilia', data: '2026-12-24', ora: '11:00', luogo: 'Piazza Thurnau' },
+    { titolo_it: 'Santa Claus Village', data: '2026-12-23', ora: '12:00–16:00', luogo: 'Spiaggia Grande' },
+    { titolo_it: 'Senza data', data: 'domani' }
+  ] }, '2026-12-18', ZONE);
+  assert.equal(s.tipo, 'evento');
+  assert.equal(s.eventi.length, 2);
+  assert.equal(s.dal, '2026-12-23');
+  assert.equal(s.al, '2026-12-24');
+  assert.equal(s.eventi[1].ora, '12:00');
+});
