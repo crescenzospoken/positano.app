@@ -282,7 +282,8 @@
     }).filter(Boolean);
     list = unisciFeste(list, (cache._api && cache._api.feste) || [], iso);
     list = eventiDaPost(list, iso);
-    return list.sort(function (a, b) { return a._da.localeCompare(b._da); });
+    const quando = function (e) { const m = String(pick(e.orario) || '').match(/^(\d{1,2}):(\d{2})/); return e._da + ' ' + (m ? ('0' + m[1]).slice(-2) + ':' + m[2] : '00:00'); };
+    return list.sort(function (a, b) { return quando(a).localeCompare(quando(b)); });
   }
   /* Feste dai calendari pubblici collegati nel pannello (link .ics): date vere al posto di quelle stimate, senza doppioni. */
   const PAROLE_VUOTE = ['festa', 'della', 'delle', 'dello', 'chiesa', 'nuova', 'martire', 'apostolo', 'madonna', 'santa', 'santo', 'maria', 'natale', 'positano', 'piazza', 'bambini'];
@@ -316,7 +317,7 @@
         esc(dateLabel(e._da, { weekday: 'long' })) + range + (e.orario ? ' · ' + esc(pick(e.orario)) : '') + ' · ' + esc(relDay(e._da))) + '</p>';
     if (e.luogo) h += '<p class="addr">' + icon('pin') + '<span>' + esc(pick(e.luogo)) + '</span></p>';
     if (breve) return h + '</div></article>';
-    if (e.auto) { h += (pick(e.nota) ? '<p>' + esc(pick(e.nota)) + '</p>' : '') + fonteLine(e.fonte); return h + '</div></article>'; }
+    if (e.auto) return h + (pick(e.nota) ? '<p>' + esc(pick(e.nota)) + '</p>' : '') + '</div></article>';
     if (e.nota) h += '<p>' + esc(pick(e.nota)) + '</p>';
     const acts = [];
     if (e.coord) acts.push('<a class="act" href="' + esc(mapHref(e.coord, pick(e.luogo))) + '" rel="noopener">' + icon('pin') + '<span>' + esc(t('common.map')) + '</span></a>');
@@ -368,6 +369,7 @@
         if (e._da !== ultimo) { h += '<h2 class="titolo-sez">' + esc(dateLabel(e._da, { weekday: 'long' })) + '</h2>'; ultimo = e._da; }
         h += eventRow(e, false, true);
       });
+      if (certi.some(function (e) { return e.auto; })) h += '<p class="src"><a href="#social">' + esc(t('eventi.daipost')) + '</a></p>';
       return h + reportLine('eventi');
     });
   }
