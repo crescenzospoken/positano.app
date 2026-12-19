@@ -42,7 +42,7 @@ export default {
     ctx.waitUntil((async function () {
       try { console.log('albo', JSON.stringify(await sincronizzaAlbo(env))); } catch (e) { console.error('albo', e && e.message); }
       try { console.log('calendari', JSON.stringify(await sincronizzaCalendari(env))); } catch (e) { console.error('calendari', e && e.message); }
-      try { console.log('instagram', JSON.stringify(await sincronizzaInstagram(env, 25, (await leggiConfig(env, 'zone')) || ZONE_BASE))); } catch (e) { console.error('instagram', e && e.message); }
+      try { console.log('instagram', JSON.stringify(await sincronizzaInstagram(env, 50, (await leggiConfig(env, 'zone')) || ZONE_BASE))); } catch (e) { console.error('instagram', e && e.message); }
       try {
         await env.DB.prepare("DELETE FROM visite WHERE giorno < date('now', '-400 day')").run();
         await env.DB.prepare('DELETE FROM errori WHERE firma NOT IN (SELECT firma FROM errori ORDER BY ultimo DESC LIMIT 300)').run();

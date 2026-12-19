@@ -34,7 +34,7 @@
   }
   function fonteSA(A, api) {
     if (!api || !api.fonti || !api.fonti.albo) return '';
-    return '<p class="src">' + A.esc(A.t('albo.fonte')) + ' · ' + A.esc(A.t('common.checked')) + ' ' + A.esc(A.dateLabel(A.O.isoRome(new Date(api.fonti.albo)), { month: 'short' })) + '</p>';
+    return '<p class="src">' + A.esc(A.t('albo.fonte')) + '</p>';
   }
 
   /* ---------- Albo ---------- */

@@ -3,6 +3,13 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.9.1] · 2026-12-19
+
+- Eventi: solo quelli del prossimo mese con data certa, raggruppati per giorno. Via l'elenco «Ogni anno · di solito il…».
+- Un post del Comune con più appuntamenti (il programma di Natale della settimana) diventa un evento per ogni appuntamento.
+- Schede dei post: istruzioni più precise all'AI (avviso, evento, notizia), e la scheda si rifà quando arriva il testo letto nelle immagini. Il giro automatico legge 50 post.
+- Fonti senza «consultata il …».
+
 ## [0.9.0] · 2026-12-19
 
 - I post del Comune su Instagram diventano informazioni dell'app: l'AI li legge (didascalia e testo nelle immagini) e ne fa un avviso, un evento o una notizia, con sintesi automatica dichiarata e link al post. Avvisi ed eventi compaiono nelle loro pagine e in home; le notizie dei giorni scorsi nel blocco «Dal Comune».

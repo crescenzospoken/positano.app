@@ -11,7 +11,7 @@ const GRAPH = 'https://graph.facebook.com';
 const ACCOUNT_BASE = 'comunepositanoofficial';
 const NOME = /^[a-z0-9._]{1,30}$/;
 export const MODELLO_VISIONE = '@cf/meta/llama-4-scout-17b-16e-instruct';
-const MAX_FOTO = 10, MAX_BYTE = 8 * 1024 * 1024, TRASCRIVI_PER_GIRO = 2, GIORNI_TRASCRIZIONE = 14, SCHEDE_PER_GIRO = 8, GIORNI_SCHEDE = 45, ORE_ATTESA_FOTO = 6, GIORNI_CONSERVATI = 120, PAGINA = 25;
+const MAX_FOTO = 10, MAX_BYTE = 8 * 1024 * 1024, TRASCRIVI_PER_GIRO = 3, GIORNI_TRASCRIZIONE = 21, SCHEDE_PER_GIRO = 8, GIORNI_SCHEDE = 45, ORE_ATTESA_FOTO = 6, GIORNI_CONSERVATI = 120, PAGINA = 25;
 
 const CAMPI = [
   'id,caption,media_type,permalink,timestamp,media_url,thumbnail_url,children{media_type,media_url,thumbnail_url}',
@@ -111,7 +111,7 @@ export async function trascriviPost(env, id) {
   const p = await env.DB.prepare('SELECT foto FROM social WHERE id = ?').bind(id).first();
   if (!p) return null;
   const t = await trascrivi(env, JSON.parse(p.foto || '[]'));
-  if (t) await env.DB.prepare('UPDATE social SET trascritto = ? WHERE id = ?').bind(t, id).run();
+  if (t) await env.DB.prepare('UPDATE social SET trascritto = ?, scheda = NULL WHERE id = ?').bind(t, id).run();
   return t;
 }
 
@@ -130,7 +130,7 @@ export async function sincronizzaInstagram(env, quanti, zone) {
   let trascritti = 0;
   for (const p of da) {
     const t = await trascrivi(env, JSON.parse(p.foto || '[]'));
-    if (t) { await env.DB.prepare('UPDATE social SET trascritto = ? WHERE id = ?').bind(t, p.id).run(); trascritti++; }
+    if (t) { await env.DB.prepare('UPDATE social SET trascritto = ?, scheda = NULL WHERE id = ?').bind(t, p.id).run(); trascritti++; }
   }
   const schede = await faiSchede(env, zone || []);
   await env.DB.prepare("DELETE FROM social WHERE quando < datetime('now', ?)").bind('-' + GIORNI_CONSERVATI + ' day').run();
