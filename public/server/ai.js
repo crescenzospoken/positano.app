@@ -72,3 +72,50 @@ export async function righeAperture(env, testo, categorie, zone) {
     return [pulisci(l.nome), cat, zona, periodi, pulisci(l.nota)].join('; ');
   }) : null;
 }
+
+/* Post del Comune → informazione per l'app. L'AI legge didascalia e testo delle immagini e dice cos'è:
+   «avviso» (chiusure, lavori, acqua, luce, strade, ordinanze, scadenze), «evento» (con una data), «info» (tutto il resto).
+   Il risultato va in app in automatico, marcato come sintesi automatica con il link al post (AI Act, art. 50).
+   La redazione può nasconderlo dal pannello (Proposte › Ignora). */
+export const TIPI_POST = ['avviso', 'evento', 'info'];
+
+export async function schedaPost(env, post, oggiIso, zone) {
+  const v = await chiedi(env,
+    'Sei la redazione di un\'app di servizio su Positano. Ricevi un post pubblico del Comune (didascalia e testo letto nelle immagini). ' +
+    'Decidi il «tipo»: «avviso» se comunica qualcosa che cambia la vita in paese per un periodo (chiusure, lavori, strade, acqua, luce, gas, ordinanze, allerte, scadenze, uffici); ' +
+    '«evento» se annuncia un evento con una data (festa, concerto, mostra, cerimonia, incontro pubblico); «info» per tutto il resto (auguri, foto, ringraziamenti, notizie). ' +
+    'Usa SOLO informazioni presenti nel post, senza inventare. Niente toni politici o promozionali: scrivi come un servizio informativo neutro. ' +
+    'Titolo massimo 80 caratteri, chiaro. «sintesi» massimo 280 caratteri: cosa, dove, quando, cosa fare. ' +
+    'Date AAAA-MM-GG; «dal» e «al» sono il periodo dell\'avviso o le date dell\'evento; se mancano, stringa vuota. «ora» tipo 18:30 o vuota. «luogo» se citato. ' +
+    '«servizio»: acqua, luce, gas, strade oppure vuoto. «zone»: solo nomi di questo elenco se il post li cita: ' + zone.join(', ') + '. ' +
+    '«categoria» una di: ' + CATEGORIE.join(', ') + '. Rispondi solo con il JSON.',
+    'Oggi: ' + oggiIso + '\nData del post: ' + String(post.quando || '').slice(0, 10) + '\nDidascalia: ' + String(post.testo || '').slice(0, 3000) +
+    '\nTesto nelle immagini: ' + String(post.trascritto || '').slice(0, 3000),
+    S({ tipo: STR, titolo_it: STR, titolo_en: STR, sintesi_it: STR, sintesi_en: STR, categoria: STR, dal: STR, al: STR, ora: STR, luogo: STR, servizio: STR, zone: { type: 'array', items: STR } }), 900);
+  return v ? pulisciScheda(v, post.quando, zone) : null;
+}
+
+const GIORNO = /^\d{4}-\d{2}-\d{2}$/;
+function giorniDopo(iso, n) { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function corto(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; }
+
+/* Controlla e ripulisce quello che risponde l'AI: tipi, date e campi sempre validi. */
+export function pulisciScheda(v, quando, zone) {
+  const giorno = String(quando || '').slice(0, 10);
+  let tipo = TIPI_POST.indexOf(String(v.tipo || '').toLowerCase()) !== -1 ? String(v.tipo).toLowerCase() : 'info';
+  let dal = GIORNO.test(v.dal || '') ? v.dal : '', al = GIORNO.test(v.al || '') ? v.al : '';
+  if (tipo === 'evento' && !dal) tipo = 'info';
+  if (tipo === 'avviso' && !dal) dal = GIORNO.test(giorno) ? giorno : '';
+  if (tipo === 'avviso' && !dal) tipo = 'info';
+  if (dal && (!al || al < dal)) al = tipo === 'avviso' ? giorniDopo(dal, 2) : dal;
+  if (dal && al > giorniDopo(dal, 120)) al = giorniDopo(dal, 120);
+  const titolo = corto(v.titolo_it, 90);
+  if (!titolo) return null;
+  return {
+    tipo: tipo, titolo: { it: titolo, en: corto(v.titolo_en, 90) }, sintesi: { it: corto(v.sintesi_it, 320), en: corto(v.sintesi_en, 320) },
+    categoria: CATEGORIE.indexOf(v.categoria) !== -1 ? v.categoria : (tipo === 'evento' ? 'cultura' : 'comunicati'),
+    dal: dal, al: al, ora: /^\d{1,2}[:.]\d{2}$/.test(v.ora || '') ? String(v.ora).replace('.', ':') : '', luogo: corto(v.luogo, 80),
+    servizio: ['acqua', 'luce', 'gas', 'strade'].indexOf(v.servizio) !== -1 ? v.servizio : '',
+    zone: Array.isArray(v.zone) ? v.zone.filter(function (z) { return (zone || []).indexOf(z) !== -1; }) : []
+  };
+}

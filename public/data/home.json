@@ -21,6 +21,7 @@
         "allerta",
         "sos",
         "avvisi",
+        "social",
         "zona",
         "protezione",
         "chiamo",
@@ -55,6 +56,7 @@
       },
       "blocchi": [
         "avvisi",
+        "social",
         "zona",
         "eventi",
         "partenze",
@@ -81,6 +83,7 @@
       "blocchi": [
         "allerta",
         "avvisi",
+        "social",
         "zona",
         "eventi",
         "inverno",
@@ -111,6 +114,7 @@
       "blocchi": [
         "allerta",
         "avvisi",
+        "social",
         "zona",
         "mare",
         "partenze",
@@ -140,6 +144,7 @@
       "blocchi": [
         "allerta",
         "avvisi",
+        "social",
         "zona",
         "inverno",
         "rifiuti",
@@ -167,6 +172,7 @@
       "blocchi": [
         "allerta",
         "avvisi",
+        "social",
         "zona",
         "rifiuti",
         "partenze",

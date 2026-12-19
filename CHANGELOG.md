@@ -3,6 +3,15 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.9.0] · 2026-12-19
+
+- I post del Comune su Instagram diventano informazioni dell'app: l'AI li legge (didascalia e testo nelle immagini) e ne fa un avviso, un evento o una notizia, con sintesi automatica dichiarata e link al post. Avvisi ed eventi compaiono nelle loro pagine e in home; le notizie dei giorni scorsi nel blocco «Dal Comune».
+- Nuova pagina «Post del Comune» con tutti i post recenti, la sintesi e il testo originale.
+- Redazione: in Proposte si vede come ogni post compare in app; «Nascondi dall'app» lo toglie.
+- Titolo dell'app: «Positano», senza sottotitolo.
+- Home più asciutta: via il saluto, la riga «Home: …», i pannelli vuoti (rifiuti senza raccolta, aperture senza calendario), le ripetizioni nell'allerta, le descrizioni delle tessere; gli eventi in home sono in forma breve.
+- Migrazione D1: `0006_social_schede.sql`.
+
 ## [0.8.1] · 2026-12-19
 
 ### Aggiornato

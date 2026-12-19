@@ -2,14 +2,16 @@
    Il lettore è un account Instagram professionale: il suo token sta nella KV condivisa (chiave «fb:auth», solo lettura).
    ⚠️ In prova si usa l'account business di CREO: prima della pubblicazione va sostituito con un account apposito dell'app.
    Si conservano solo testo, link, data e gli indirizzi delle foto (temporanei, di Meta), mai le foto.
-   Il testo nelle immagini (locandine, calendari) lo trascrive un modello di Workers AI: serve solo alla redazione,
-   che parte da lì per preparare avvisi o aperture e approva sempre. Nell'app non arriva nulla in automatico. */
+   Il testo nelle immagini (locandine, calendari) lo trascrive un modello di Workers AI. Poi un secondo modello fa di ogni post
+   una scheda (avviso, evento o notizia) con titolo e sintesi: in app compare in automatico, marcata come sintesi automatica
+   e col link al post originale. La redazione può nascondere una scheda dal pannello. */
+import { schedaPost } from './ai.js';
 
 const GRAPH = 'https://graph.facebook.com';
 const ACCOUNT_BASE = 'comunepositanoofficial';
 const NOME = /^[a-z0-9._]{1,30}$/;
 export const MODELLO_VISIONE = '@cf/meta/llama-4-scout-17b-16e-instruct';
-const MAX_FOTO = 10, MAX_BYTE = 8 * 1024 * 1024, TRASCRIVI_PER_GIRO = 2, GIORNI_TRASCRIZIONE = 14, GIORNI_CONSERVATI = 120, PAGINA = 25;
+const MAX_FOTO = 10, MAX_BYTE = 8 * 1024 * 1024, TRASCRIVI_PER_GIRO = 2, GIORNI_TRASCRIZIONE = 14, SCHEDE_PER_GIRO = 8, GIORNI_SCHEDE = 45, ORE_ATTESA_FOTO = 6, GIORNI_CONSERVATI = 120, PAGINA = 25;
 
 const CAMPI = [
   'id,caption,media_type,permalink,timestamp,media_url,thumbnail_url,children{media_type,media_url,thumbnail_url}',
@@ -114,7 +116,7 @@ export async function trascriviPost(env, id) {
 }
 
 /* Dal cron (25 post) o dal pannello (fino a 100): aggiorna i post e trascrive le foto dei più recenti, pochi per giro. */
-export async function sincronizzaInstagram(env, quanti) {
+export async function sincronizzaInstagram(env, quanti, zone) {
   if (!disponibile(env)) return { saltato: 'nessun lettore configurato' };
   const posts = await leggiPost(env, quanti || PAGINA);
   const adesso = new Date().toISOString(), acc = account(env);
@@ -130,8 +132,9 @@ export async function sincronizzaInstagram(env, quanti) {
     const t = await trascrivi(env, JSON.parse(p.foto || '[]'));
     if (t) { await env.DB.prepare('UPDATE social SET trascritto = ? WHERE id = ?').bind(t, p.id).run(); trascritti++; }
   }
+  const schede = await faiSchede(env, zone || []);
   await env.DB.prepare("DELETE FROM social WHERE quando < datetime('now', ?)").bind('-' + GIORNI_CONSERVATI + ' day').run();
-  return { letti: posts.length, trascritti: trascritti };
+  return { letti: posts.length, trascritti: trascritti, schede: schede };
 }
 
 /* Prima riga utile della didascalia, come titolo in redazione. */
@@ -140,4 +143,20 @@ export function titolo(testo) {
   const t = r.length > 90 ? r.slice(0, 90).replace(/\s+\S*$/, '') + '…' : r;
   const lettere = t.replace(/[^\p{L}]/gu, ''), maiuscole = t.replace(/[^\p{Lu}]/gu, '');
   return lettere.length >= 4 && maiuscole.length / lettere.length > 0.8 ? t.charAt(0) + t.slice(1).toLowerCase() : t;
+}
+
+/* Schede dei post recenti ancora da leggere: prima si aspetta il testo delle immagini (fino a 6 ore), poi si va comunque. */
+export async function faiSchede(env, zone) {
+  if (!env.AI || typeof env.AI.run !== 'function') return 0;
+  const da = new Date(Date.now() - GIORNI_SCHEDE * 864e5).toISOString().slice(0, 10);
+  const attesa = new Date(Date.now() - ORE_ATTESA_FOTO * 36e5).toISOString();
+  const righe = (await env.DB.prepare("SELECT id, quando, testo, trascritto FROM social WHERE scheda IS NULL AND quando >= ? AND (trascritto IS NOT NULL OR foto = '[]' OR quando < ?) ORDER BY quando DESC LIMIT ?")
+    .bind(da, attesa, SCHEDE_PER_GIRO).all()).results;
+  const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+  let n = 0;
+  for (const r of righe) {
+    const sc = await schedaPost(env, r, oggi, zone);
+    if (sc) { await env.DB.prepare('UPDATE social SET scheda = ? WHERE id = ?').bind(JSON.stringify(sc), r.id).run(); n++; }
+  }
+  return n;
 }
