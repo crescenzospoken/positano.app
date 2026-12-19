@@ -74,7 +74,8 @@
       if (!r[0].length) h += '<p class="note">Nessun locale ancora. Aggiungili uno per uno o incolla l\'elenco con «Importa un elenco».</p>';
       $('tab').innerHTML = h;
       $('nuovo-locale').onclick = function () { formLocale(null); };
-      $('importa').onclick = formImporta;
+      $('importa').onclick = function () { formImporta(null); };
+      if (dati.importaPronto) { formImporta(dati.importaPronto); dati.importaPronto = null; $('form-l').scrollIntoView(); }
       $('stagione').onclick = function () { formStagione(st, zone); };
       document.querySelectorAll('[data-modifica-l]').forEach(function (b) { b.onclick = function () { formLocale(dati.locali.find(function (l) { return l.id === Number(b.getAttribute('data-modifica-l')); })); }; });
     }).catch(errore);
@@ -129,18 +130,21 @@
     };
   }
 
-  function formImporta() {
+  function formImporta(pronto) {
+    const da = pronto && pronto.righe ? pronto : null;
     $('form-l').innerHTML = '<form class="scheda" id="f-imp"><h2 class="titolo-sez" style="margin-top:0">Importa un elenco</h2>' +
+      (da ? '<p class="callout">Righe preparate in automatico dal <a href="' + esc(da.link) + '" target="_blank" rel="noopener">post del Comune</a>: <strong>confrontale con le slide</strong>, correggi e poi importa.</p>' : '') +
       '<p class="piccolo">Una riga per locale: <code>Nome; categoria; zona; periodi; nota</code>. Categorie: ' + Object.keys(CAT_LOCALI).join(', ') + '. Periodi separati da virgola, come <code>1/11-30/11, 8/12-6/1</code>.</p>' +
       '<p class="piccolo">Esempio: <code>Da Mario; ristorante; Spiaggia Grande; 1/11-6/1, 1/3-31/3; solo a pranzo</code></p>' +
       '<label>Anno di inizio della stagione<input type="number" name="anno" value="' + new Date().getFullYear() + '" min="2025" max="2035"></label>' +
-      '<label>Elenco<textarea name="testo" rows="8" required></textarea></label>' +
+      '<label>Elenco<textarea name="testo" rows="' + (da ? 16 : 8) + '" required>' + (da ? esc(da.righe.join('\n')) : '') + '</textarea></label>' +
+      '<label class="check"><input type="checkbox" name="sostituisci"' + (da ? ' checked' : '') + '> Sostituisci l\'elenco attuale (i locali di adesso vengono tolti; resta tutto nel registro)</label>' +
       '<div class="post-azioni"><button class="btn" type="submit">Importa</button><button class="btn secondario" type="button" id="annulla-i">Annulla</button></div><div id="i-msg" class="errore" role="alert"></div></form>';
     $('annulla-i').onclick = function () { $('form-l').innerHTML = ''; };
     $('f-imp').onsubmit = function (e) {
       e.preventDefault();
       const fd = new FormData(this);
-      api('POST', 'locali/importa', { anno: Number(fd.get('anno')), testo: fd.get('testo') }).then(function (r) { toast('Importati ' + r.importati + ' locali'); tabAperture(); })
+      api('POST', 'locali/importa', { anno: Number(fd.get('anno')), testo: fd.get('testo'), sostituisci: fd.get('sostituisci') === 'on' }).then(function (r) { toast('Importati ' + r.importati + ' locali'); tabAperture(); })
         .catch(function (err) { $('i-msg').innerHTML = esc(err.message) + (err.dati && err.dati.errori ? '<ul>' + err.dati.errori.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''); });
     };
   }
@@ -259,7 +263,13 @@
       h += '<form class="scheda" id="f-incolla"><h2 class="titolo-sez" style="margin-top:0">Da un testo</h2><p class="piccolo">Incolla un post, un comunicato o un messaggio del Comune.</p>' +
         '<label>Testo<textarea name="testo" rows="5" maxlength="5000" required></textarea></label><label>Link all\'originale (facoltativo)<input name="link" maxlength="500" placeholder="https://…"></label>' +
         '<div class="post-azioni"><button class="btn" type="submit">Prepara l\'avviso</button></div><p id="inc-msg" class="errore" role="alert"></p></form>';
-      h += '<h2 class="titolo-sez">Dal sito del Comune · da guardare ' + nuovi.length + '</h2>' + (nuovi.length ? '<div class="elenco">' + nuovi.map(rigaSito).join('') + '</div>' : '<p class="note">Niente di nuovo.</p>');
+      const nuoviSito = nuovi.filter(function (p) { return p.fonte !== 'instagram'; }), nuoviIg = nuovi.filter(function (p) { return p.fonte === 'instagram'; });
+      if (d.instagram) {
+        h += '<h2 class="titolo-sez">Da Instagram ' + esc(d.instagram) + ' · da guardare ' + nuoviIg.length + '</h2>' +
+          '<p class="piccolo">Letti ogni 2 ore con l\'API ufficiale di Meta (account di prova). Il testo nelle foto lo trascrive l\'AI: controllalo sempre sul post. <button class="btn secondario" id="leggi-ig" type="button">Leggi ora</button></p>' +
+          (nuoviIg.length ? '<div class="elenco">' + nuoviIg.map(rigaIg).join('') + '</div>' : '<p class="note">Niente di nuovo.</p>');
+      }
+      h += '<h2 class="titolo-sez">Dal sito del Comune · da guardare ' + nuoviSito.length + '</h2>' + (nuoviSito.length ? '<div class="elenco">' + nuoviSito.map(rigaSito).join('') + '</div>' : '<p class="note">Niente di nuovo.</p>');
       if (fatti.length) h += '<details style="margin-top:1rem"><summary style="cursor:pointer;font-weight:600;min-height:44px">Già trattati · ' + fatti.length + '</summary><div class="elenco">' + fatti.map(function (p) {
         return '<div class="riga-l"><div><strong>' + esc(p.titolo) + '</strong><small>' + dataIt(p.quando) + ' · ' + (p.gestita.esito === 'avviso' ? 'diventato avviso' : 'non serviva') + ' · ' + esc(p.gestita.chi) + '</small></div>' +
           '<button class="btn secondario" data-ripristina="' + esc(p.id) + '">Rimetti tra i nuovi</button></div>';
@@ -271,9 +281,36 @@
         prepara({ id: 'testo', titolo: '', testo: fd.get('testo'), link: fd.get('link'), quando: oggi() }, btn, null);
       };
       document.querySelectorAll('[data-prepara]').forEach(function (b) { b.onclick = function () { prepara(dati.post.find(function (x) { return x.id === b.getAttribute('data-prepara'); }), b, true); }; });
+      if ($('leggi-ig')) $('leggi-ig').onclick = function () {
+        const b = this; b.disabled = true; b.textContent = 'Leggo…';
+        api('POST', 'social/leggi', {}).then(function (r) { toast(r.saltato || ('Letti ' + r.letti + ' post, ' + r.trascritti + ' trascritti')); tabProposte(); }).catch(function (err) { toast(err.message); b.disabled = false; b.textContent = 'Leggi ora'; });
+      };
+      document.querySelectorAll('[data-trascrivi]').forEach(function (b) {
+        b.onclick = function () {
+          b.disabled = true; b.textContent = 'Leggo le foto…';
+          api('POST', 'proposte/' + b.getAttribute('data-trascrivi') + '/trascrivi', {}).then(function () { toast('Testo letto'); tabProposte(); })
+            .catch(function (err) { toast(err.message); b.disabled = false; b.textContent = 'Leggi il testo delle foto'; });
+        };
+      });
+      document.querySelectorAll('[data-aperture]').forEach(function (b) {
+        b.onclick = function () {
+          const p = dati.post.find(function (x) { return x.id === b.getAttribute('data-aperture'); });
+          b.disabled = true; b.textContent = 'Preparo le righe…';
+          api('POST', 'proposte/' + p.id + '/aperture', {}).then(function (r) { dati.importaPronto = { righe: r.righe, link: p.link }; apriTab('aperture'); })
+            .catch(function (err) { toast(err.message); b.disabled = false; b.textContent = 'Usa per le aperture'; });
+        };
+      });
       document.querySelectorAll('[data-ignora]').forEach(function (b) { b.onclick = function () { api('POST', 'proposte/' + b.getAttribute('data-ignora') + '/ignora', {}).then(tabProposte).catch(errore); }; });
       document.querySelectorAll('[data-ripristina]').forEach(function (b) { b.onclick = function () { api('POST', 'proposte/' + b.getAttribute('data-ripristina') + '/ripristina', {}).then(tabProposte).catch(errore); }; });
     }).catch(errore);
+  }
+  function rigaIg(p) {
+    return '<div class="riga-l"><div><strong>' + esc(p.titolo) + '</strong><small>' + dataIt(p.quando) + ' · <a href="' + esc(p.link) + '" target="_blank" rel="noopener">apri su Instagram</a>' +
+      (p.n_foto ? ' · ' + p.n_foto + ' foto' + (p.trascritto ? ', testo letto' : ', testo da leggere') : '') + '</small>' +
+      '<details><summary style="cursor:pointer">Testo</summary><p class="piccolo" style="white-space:pre-wrap">' + esc(p.testo) + '</p></details></div>' +
+      '<div class="post-azioni"><button class="btn" data-prepara="' + esc(p.id) + '">Prepara l\'avviso</button>' +
+      (p.trascritto ? '<button class="btn secondario" data-aperture="' + esc(p.id) + '">Usa per le aperture</button>' : (p.n_foto ? '<button class="btn secondario" data-trascrivi="' + esc(p.id) + '">Leggi il testo delle foto</button>' : '')) +
+      '<button class="btn secondario" data-ignora="' + esc(p.id) + '">Non serve</button></div></div>';
   }
   function rigaSito(p) {
     return '<div class="riga-l"><div><strong>' + esc(p.titolo) + '</strong><small>' + dataIt(p.quando) + ' · <a href="' + esc(p.link) + '" target="_blank" rel="noopener">apri sul sito</a></small></div>' +
@@ -283,7 +320,7 @@
     const testoB = b.textContent;
     b.disabled = true; b.textContent = 'Preparo la bozza…';
     api('POST', 'proposte/' + p.id + '/prepara', { quando: p.quando, titolo: p.titolo, testo: p.testo || '', link: p.link || '' }).then(function (z) {
-      formAvviso(Object.assign({ stato: 'attivo', priorita: 0, visibile: true, aggiornamenti: [], fonte_nome: sito ? 'Sito del Comune di Positano' : 'Comune di Positano', fonte_url: p.link || '', ig_id: sito ? p.id : null }, z), tabProposte);
+      formAvviso(Object.assign({ stato: 'attivo', priorita: 0, visibile: true, aggiornamenti: [], fonte_nome: sito ? (p.fonte === 'instagram' ? 'Instagram del Comune di Positano' : 'Sito del Comune di Positano') : 'Comune di Positano', fonte_url: p.link || '', ig_id: sito ? p.id : null }, z), tabProposte);
       $('f-a').insertAdjacentHTML('afterbegin', '<p class="callout">' + (z.ai ? 'Bozza scritta in automatico: <strong>controlla date, zone e testo</strong> prima di pubblicare.' : 'Bozza dal titolo: completa testo e date.') + '</p>');
     }).catch(function (err) { toast(err.message); }).then(function () { b.disabled = false; b.textContent = testoB; });
   }

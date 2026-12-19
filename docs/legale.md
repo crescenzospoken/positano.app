@@ -63,3 +63,10 @@ Perché un'app civica come questa resta inattaccabile, oggi da progetto civico e
 - ⚖️ Le notifiche oggi le gestisce il curatore a nome dello staff della Sindaca: con l'adozione la delibera indica l'ufficio responsabile e chi può inviare.
 - ⚖️ Da valutare col Segretario se in periodo elettorale vadano sospesi anche gli avvisi in app non indispensabili (la stessa regola applicata alla pagina Avvisi).
 
+
+## 13. Instagram del Comune (v0.8, in prova)
+- **Cosa si legge**: solo i post pubblici dell'account Instagram del Comune (`@comunepositanoofficial`), con l'API ufficiale di Meta (Business Discovery). Niente scraping, niente login simulati.
+- **Lettore**: serve un account Instagram professionale. **In prova si usa l'account business di CREO** (scelta del curatore, 8/12/2026): è un account commerciale, non politico, e non entra mai nei dati dell'app. **Va sostituito con un account apposito di Positano.app prima della pubblicazione.**
+- **Cosa si conserva**: testo, link, data e indirizzi temporanei delle foto (scadono da soli), per 120 giorni. Le foto non si scaricano né si ripubblicano. Nessun dato su chi mette like o commenta.
+- **AI**: un modello di Workers AI trascrive il testo nelle immagini (locandine, calendari) e ne ricava una bozza di avviso o di elenco aperture. Serve solo alla redazione: **nell'app non arriva nulla senza approvazione**, e la fonte resta il post del Comune.
+- **Separazione**: nessun dato passa da o verso Super Agenda (§ 11). Il Worker legge solo il token del lettore.

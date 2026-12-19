@@ -51,3 +51,24 @@ export async function bozzaAvviso(env, post, oggiIso, zone) {
     '\nTesto: ' + String(post.testo || '').slice(0, 2500) + '\nTesto nell\'immagine: ' + String(post.testo_immagine || '').slice(0, 1200),
     S({ titolo_it: STR, testo_it: STR, titolo_en: STR, testo_en: STR, categoria: STR, dal: STR, al: STR, servizio: STR, zone: { type: 'array', items: STR } }), 900);
 }
+
+/* Aperture invernali da un post del Comune (testo e trascrizione delle slide): righe per «Importa un elenco»,
+   nel formato «Nome; categoria; zona; periodi; nota». Solo dati presenti nel testo; la redazione controlla e importa. */
+export async function righeAperture(env, testo, categorie, zone) {
+  const v = await chiedi(env,
+    'Sei la redazione dell\'app civica di Positano. Dal testo di un post del Comune con il calendario dei locali aperti d\'inverno, ' +
+    'estrai un elemento per ogni locale. Usa SOLO quello che c\'è nel testo, non inventare né completare. ' +
+    '«categoria» una di: ' + categorie.join(', ') + ' (se incerto: ristorante per chi fa da mangiare, bar per i bar). ' +
+    '«zona»: una di queste se il testo la indica, altrimenti stringa vuota: ' + zone.join(', ') + '. ' +
+    '«periodi»: intervalli di apertura come «1/11-30/11, 8/12-6/1» (giorno/mese); se il locale è aperto tutta la stagione usa «1/11-31/3». ' +
+    '«nota»: giorni di chiusura, orari o altre indicazioni del testo, altrimenti stringa vuota. Rispondi solo con il JSON.',
+    String(testo || '').slice(0, 12000),
+    S({ locali: { type: 'array', items: S({ nome: STR, categoria: STR, zona: STR, periodi: STR, nota: STR }) } }), 3000);
+  const pulisci = function (s) { return String(s || '').replace(/[;\r\n]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+  return v && Array.isArray(v.locali) ? v.locali.filter(function (l) { return l && pulisci(l.nome); }).map(function (l) {
+    const cat = categorie.indexOf(String(l.categoria || '').toLowerCase()) !== -1 ? String(l.categoria).toLowerCase() : 'ristorante';
+    const zona = zone.indexOf(l.zona) !== -1 ? l.zona : '';
+    const periodi = String(l.periodi || '').split(',').map(function (s) { return s.replace(/\s+/g, ''); }).filter(function (s) { return /^\d{1,2}\/\d{1,2}-\d{1,2}\/\d{1,2}$/.test(s); }).join(', ');
+    return [pulisci(l.nome), cat, zona, periodi, pulisci(l.nota)].join('; ');
+  }) : null;
+}

@@ -27,6 +27,14 @@
   "ai": {
     "binding": "AI"
   },
+  // Token Meta del lettore Instagram (chiave «fb:auth», solo lettura). In prova: account business di CREO,
+  // da sostituire con un account apposito dell'app prima della pubblicazione.
+  "kv_namespaces": [
+    { "binding": "IG_AUTH", "id": "bb9c89c9191e49698afd7890447754d7" }
+  ],
+  "vars": {
+    "IG_COMUNE": "comunepositanoofficial"
+  },
   "triggers": {
     "crons": ["23 */2 * * *"]
   },
