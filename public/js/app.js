@@ -413,7 +413,7 @@
     const c = x.scheda, tipo = c ? c.tipo : 'info', giorno = String(x.quando).slice(0, 10);
     let h = '<article class="avviso" id="v-' + esc(x.id) + '"><div class="occhiello" style="' + catStyle(c ? c.categoria : 'comunicati') + '"><span>' + esc(t('social.tipo.' + tipo)) + '</span><span>' + esc(dateLabel(giorno, { month: 'short' })) + '</span></div><div class="filo"></div><div class="corpo">';
     h += '<div class="item-head" style="padding-right:44px"><h3>' + esc(c ? pick(c.titolo) : x.titolo) + '</h3>' + shareBtn('#social/' + x.id, c ? pick(c.titolo) : x.titolo) + '</div>';
-    if (c && c.dal && tipo !== 'info') h += '<p class="sub">' + esc(dateLabel(c.dal, { weekday: 'long' }) + (c.al && c.al !== c.dal ? ' – ' + dateLabel(c.al) : '') + (c.ora ? ' · ' + c.ora : '') + (c.luogo ? ' · ' + c.luogo : '')) + '</p>';
+    if (c && c.dal && tipo === 'evento') h += '<p class="sub">' + esc(dateLabel(c.dal, { weekday: 'long' }) + (c.al && c.al !== c.dal ? ' – ' + dateLabel(c.al) : '') + (c.ora ? ' · ' + c.ora : '') + (c.luogo ? ' · ' + c.luogo : '')) + '</p>';
     if (c && pick(c.sintesi)) h += '<p>' + esc(pick(c.sintesi)) + '</p>';
     if (x.testo) h += '<details class="post-orig"><summary>' + esc(t('social.originale')) + '</summary><p>' + esc(x.testo) + '</p></details>';
     h += '<div class="acts"><a class="act" href="' + esc(x.link) + '" rel="noopener">' + icon('link') + '<span>' + esc(t('social.apri')) + '</span></a></div>';
