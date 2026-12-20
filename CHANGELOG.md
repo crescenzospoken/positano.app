@@ -3,6 +3,12 @@
 Tutte le modifiche rilevanti a questo progetto sono documentate qui.
 Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/); versioning [SemVer](https://semver.org/lang/it/).
 
+## [0.9.3] · 2026-12-20
+
+- Eventi: due post che annunciano lo stesso appuntamento (stesso giorno, ora e luogo) danno una riga sola; vince la scheda scritta a mano.
+- Post del Comune: un programma ancora in corso resta nell'app anche quando arrivano molti post nuovi.
+- Schede automatiche: più spazio per i programmi lunghi.
+
 ## [0.9.2] · 2026-12-19
 
 - Schede dei post: i racconti di cose già avvenute sono notizie, non avvisi; un post senza testo aspetta la lettura delle immagini; gli avvisi presi dai post, una volta scaduti, non compaiono fra i «conclusi».

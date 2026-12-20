@@ -391,7 +391,8 @@
     return { id: x.id, titolo: c.titolo, testo: c.sintesi, categoria: c.categoria, dal: c.dal, al: c.al, stato: 'attivo', zone: c.zone || [], servizio: c.servizio || '', fonte: fontePost(x), auto: true };
   }
   function eventiDaPost(list, iso) {
-    postComune().forEach(function (x) {
+    /* Prima le schede scritte a mano: nei doppioni vincono loro. */
+    postComune().slice().sort(function (a, b) { return (b.scheda && b.scheda.fissa ? 1 : 0) - (a.scheda && a.scheda.fissa ? 1 : 0); }).forEach(function (x) {
       const c = x.scheda;
       if (!c) return;
       const voci = c.eventi && c.eventi.length ? c.eventi : (c.tipo === 'evento' && c.dal ? [{ titolo: c.titolo, data: c.dal, fine: c.al, ora: c.ora, luogo: c.luogo, nota: c.sintesi }] : []);
@@ -399,7 +400,13 @@
         const fine = v.fine || v.data;
         if (!v.data || fine < iso) return;
         const chiavi = paroleChiave(pick(v.titolo));
-        const doppio = list.some(function (e) { return e._da <= v.data && (e._a || e._da) >= v.data && (!v.ora || !e.orario || v.ora === e.orario) && paroleChiave(pick(e.titolo)).some(function (w) { return chiavi.indexOf(w) !== -1; }); });
+        const posto = norm(v.luogo).replace(/[^a-z]/g, '');
+        const doppio = list.some(function (e) {
+          if (!(e._da <= v.data && (e._a || e._da) >= v.data)) return false;
+          /* Stesso giorno, stessa ora e stesso luogo: è lo stesso appuntamento, comunque lo chiami il post. */
+          if (v.ora && posto && e._da === v.data && pick(e.orario) === v.ora && norm(pick(e.luogo)).replace(/[^a-z]/g, '') === posto) return true;
+          return (!v.ora || !e.orario || v.ora === e.orario) && paroleChiave(pick(e.titolo)).some(function (w) { return chiavi.indexOf(w) !== -1; });
+        });
         if (!doppio) list.push({ id: x.id + '-' + i, titolo: v.titolo, luogo: v.luogo || '', nota: v.nota || '', orario: v.ora || '', fonte: fontePost(x), auto: true, _da: v.data < iso ? iso : v.data, _a: fine });
       });
     });
