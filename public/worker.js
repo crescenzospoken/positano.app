@@ -196,7 +196,9 @@ async function pubblico(env) {
   let social = [];
   try {
     social = (await env.DB.prepare("SELECT s.id, s.quando, s.testo, s.link, s.scheda, p.esito FROM social s LEFT JOIN proposte p ON p.ig_id = 'ig-' || s.id " +
-      "WHERE p.esito IS NULL OR p.esito != 'ignorata' ORDER BY s.quando DESC LIMIT 30").all()).results.map(postPubblico);
+      /* Prima i post ancora validi (un programma lungo non deve uscire perché ne sono arrivati altri), poi i più recenti. */
+      "WHERE p.esito IS NULL OR p.esito != 'ignorata' ORDER BY (CASE WHEN json_valid(s.scheda) AND json_extract(s.scheda, '$.al') >= ? THEN 1 ELSE 0 END) DESC, s.quando DESC LIMIT 30")
+      .bind(new Date().toISOString().slice(0, 10)).all()).results.sort(function (a, b) { return String(b.quando).localeCompare(String(a.quando)); }).map(postPubblico);
   } catch (e) { social = []; }
   const ev = cal || {};
   return json({

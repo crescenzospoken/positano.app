@@ -95,9 +95,9 @@ export async function schedaPost(env, post, oggiIso, zone) {
     '«categoria» una di: ' + CATEGORIE.join(', ') + '. ' +
     'Usa SOLO informazioni presenti nel post, non inventare. Tono neutro da servizio informativo, niente toni politici o promozionali. Compila sempre anche l\'inglese. Rispondi solo con il JSON.',
     'Oggi: ' + oggiIso + '\nData del post: ' + String(post.quando || '').slice(0, 10) + '\nDidascalia: ' + String(post.testo || '').slice(0, 3500) +
-    '\nTesto nelle immagini: ' + String(post.trascritto || '').slice(0, 6000),
+    '\nTesto nelle immagini: ' + String(post.trascritto || '').slice(0, 9000),
     S({ tipo: { type: 'string', enum: TIPI_POST }, titolo_it: STR, titolo_en: STR, sintesi_it: STR, sintesi_en: STR, categoria: STR, dal: STR, al: STR, ora: STR, luogo: STR, servizio: STR, zone: { type: 'array', items: STR },
-      eventi: { type: 'array', items: S({ titolo_it: STR, titolo_en: STR, data: STR, fine: STR, ora: STR, luogo: STR, nota_it: STR, nota_en: STR }) } }), 3500);
+      eventi: { type: 'array', items: S({ titolo_it: STR, titolo_en: STR, data: STR, fine: STR, ora: STR, luogo: STR, nota_it: STR, nota_en: STR }) } }), 6000);
   return v ? pulisciScheda(v, post.quando, zone) : null;
 }
 
