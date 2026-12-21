@@ -1,19 +1,19 @@
 {
- "aggiornato": "2026-12-21T05:38:05.694Z",
- "bollettino": "20261220_1428",
+ "aggiornato": "2026-12-21T15:15:20.550Z",
+ "bollettino": "20261221_1431",
  "fonte": {
   "nome": "Dipartimento della Protezione Civile, bollettino di criticità (CC BY 4.0)",
   "url": "https://mappe.protezionecivile.gov.it/it/mappe-rischi/bollettino-di-criticita"
  },
  "giorni": {
-  "2026-12-20": {
+  "2026-12-21": {
    "zona": "Penisola sorrentino-amalfitana, Monti di Sarno e Monti Picentini",
    "complessivo": "giallo",
    "idrogeologico": "giallo",
    "idraulico": "giallo",
    "temporali": "verde"
   },
-  "2026-12-21": {
+  "2026-12-22": {
    "zona": "Penisola sorrentino-amalfitana, Monti di Sarno e Monti Picentini",
    "complessivo": "giallo",
    "idrogeologico": "giallo",
