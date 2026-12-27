@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-27T05:42:32.456Z",
+ "aggiornato": "2026-12-27T13:14:00.219Z",
  "avvisi": [
   {
    "id": "cavviso-buoni-mensa-scolastica",
@@ -12,19 +12,6 @@
    "fonte": {
     "nome": "Sito del Comune di Positano",
     "url": "https://comune.positano.sa.it/novita/avvisi/avviso-buoni-mensa-scolastica"
-   }
-  },
-  {
-   "id": "cavviso-pubblico-assegnazione-di-abbonamentibiglietti-del-ser",
-   "titolo": {
-    "it": "AVVISO PUBBLICO PER ASSEGNAZIONE DI ABBONAMENTI/BIGLIETTI DEL SERVIZIO BUS DI LINEA INTERNA"
-   },
-   "categoria": "istituzionale",
-   "data": "2026-11-12",
-   "link": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-assegnazione-di-abbonamentibiglietti-del-servizio-bus-di-linea",
-   "fonte": {
-    "nome": "Sito del Comune di Positano",
-    "url": "https://comune.positano.sa.it/novita/avvisi/avviso-pubblico-assegnazione-di-abbonamentibiglietti-del-servizio-bus-di-linea"
    }
   }
  ]
