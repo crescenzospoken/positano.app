@@ -1,48 +1,48 @@
 {
- "aggiornato": "2027-01-01T23:35:46.591Z",
+ "aggiornato": "2027-01-02T06:08:40.761Z",
  "fonte": {
   "nome": "Open-Meteo (CC BY 4.0)",
   "url": "https://open-meteo.com/"
  },
  "ora": {
-  "temperatura": 12.6,
-  "percepita": 9.6,
-  "pioggia": 0,
-  "codice": 3,
-  "vento": 16.3,
-  "raffiche": 40.3
+  "temperatura": 13.4,
+  "percepita": 10.9,
+  "pioggia": 0.03,
+  "codice": 61,
+  "vento": 15.7,
+  "raffiche": 41.4
  },
  "giorni": [
   {
    "data": "2027-01-02",
    "codice": 80,
-   "max": 15.1,
-   "min": 12.5,
+   "max": 14.8,
+   "min": 12.8,
    "pioggia_prob": 100,
-   "vento_max": 40.6,
-   "onde_max": 3.28
+   "vento_max": 40.5,
+   "onde_max": 3.3
   },
   {
    "data": "2027-01-03",
    "codice": 95,
-   "max": 14.5,
-   "min": 7.7,
+   "max": 14.3,
+   "min": 7.5,
    "pioggia_prob": 100,
-   "vento_max": 29.9,
-   "onde_max": 3.1
+   "vento_max": 29.2,
+   "onde_max": 3.04
   },
   {
    "data": "2027-01-04",
    "codice": 3,
-   "max": 9.9,
+   "max": 9.7,
    "min": 6.5,
-   "pioggia_prob": 53,
-   "vento_max": 21.3,
+   "pioggia_prob": 33,
+   "vento_max": 21.1,
    "onde_max": 1.78
   }
  ],
  "mare": {
-  "onde": 1.36,
+  "onde": 1.58,
   "acqua": 16.5
  }
 }
